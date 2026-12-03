@@ -29,3 +29,18 @@ keywords:
   - scientific machine learning
   - PDE solver
   - GUI
+preferred-citation:
+  type: article
+  title: "PINNStudio: A graphical platform for forward and inverse physics-informed neural networks"
+  authors:
+    - family-names: "Khan"
+      given-names: "Asfandyar"
+      affiliation: "Boise State University"
+    - family-names: "Mamivand"
+      given-names: "Mahmood"
+      affiliation: "Boise State University"
+  year: 2026
+  publisher:
+    name: "SSRN"
+  doi: "10.2139/ssrn.7734940"
+  url: "https://ssrn.com/abstract=7734940"

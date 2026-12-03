@@ -1,6 +1,6 @@
 # Reproducing the paper
 
-The paper describing PINNStudio is in preparation. Its tables and figures are
+The paper describing PINNStudio is available as a [preprint on SSRN](https://doi.org/10.2139/ssrn.7734940). Its tables and figures are
 produced from the benchmark records with the scripts below; each record states the code version it ran on.
 The records in the repository are the authoritative values: some Cahn–Hilliard runs were repeated with corrected
 code and some reference data were regenerated after the manuscript's first draft (`benchmarks/records/`, with the

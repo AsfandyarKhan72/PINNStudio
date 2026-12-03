@@ -21,10 +21,24 @@ see the version you have in PINNStudio under **Help › About PINNStudio**, or w
 
 ## The paper
 
-A paper describing PINNStudio is in preparation. It has not been published yet;
-this page will give its full reference once it is. Until then, please cite the software as above. Once the paper is
-out, cite the paper for the methods and their validation, and the archived software version for the exact
+A paper describing PINNStudio is available as a preprint on SSRN:
+
+> Khan, A., & Mamivand, M. (2026). PINNStudio: A graphical platform for forward and inverse physics-informed neural
+> networks. SSRN preprint. <https://doi.org/10.2139/ssrn.7734940>
+
+Please cite the paper for the methods and their validation, and the archived software version for the exact
 implementation you used.
+
+```bibtex
+@misc{khan2026pinnstudio_paper,
+  author       = {Khan, Asfandyar and Mamivand, Mahmood},
+  title        = {{PINNStudio}: A graphical platform for forward and inverse physics-informed neural networks},
+  year         = {2026},
+  howpublished = {SSRN preprint},
+  doi          = {10.2139/ssrn.7734940},
+  url          = {https://ssrn.com/abstract=7734940}
+}
+```
 
 ## Methods and examples
 
