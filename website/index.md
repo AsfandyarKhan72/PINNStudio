@@ -176,8 +176,8 @@ benchmark runs: click a title for the example's equations, settings and benchmar
 
 ## Citing and license
 
-If PINNStudio is useful in your work, please [cite it](about/cite.md). A paper describing PINNStudio is in
-preparation. PINNStudio is released under the MIT License ([License](about/license.md)).
+If PINNStudio is useful in your work, please [cite it](about/cite.md). A paper describing PINNStudio is available as a
+[preprint on SSRN](https://doi.org/10.2139/ssrn.7734940). PINNStudio is released under the MIT License ([License](about/license.md)).
 PINNStudio is built on [DeepXDE](https://github.com/lululxvi/deepxde) (Lu et al., 2021), PyTorch and Qt for Python (PySide6); it
 is an independent project and is not affiliated with or endorsed by the DeepXDE developers.
 

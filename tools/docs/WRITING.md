@@ -21,8 +21,8 @@ Build: `mkdocs build --strict -d /tmp/site_check` (must finish with no WARNING).
    the changelog page. Never claim that a version is on PyPI before it is: `pip install pinnstudio`
    installs the latest published release.
 4. **License, paper, DOI.** Do not describe the license (see `about/license.md`, written separately), do
-   not invent a DOI, and refer to the paper only as "the PINNStudio paper" (in preparation); do not name a journal
-   or say it has been submitted.
+   not invent a DOI, and refer to the paper as "the PINNStudio paper", a preprint on SSRN
+   (DOI 10.2139/ssrn.7734940); do not name a journal or say it has been accepted.
 5. **Scope statement.** PINNStudio helps set up, train and evaluate PINNs; it does not guarantee
    convergence, physical validity or accuracy for an arbitrary problem. Say so where it matters.
 6. If you find a software bug or a documentation contradiction, **do not change the software** — list it
