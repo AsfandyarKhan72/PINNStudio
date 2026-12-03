@@ -1,33 +1,9 @@
 # Citing PINNStudio
 
-If PINNStudio is useful in your work, please cite the version you used. PINNStudio 1.6.0 is archived on Zenodo with
-the DOI [10.5281/zenodo.24023305](https://doi.org/10.5281/zenodo.24023305):
-
-```bibtex
-@software{khan2026pinnstudio,
-  author    = {Khan, Asfandyar and Mamivand, Mahmood},
-  title     = {PINNStudio: A graphical platform for forward and inverse physics-informed neural networks},
-  version   = {1.6.0},
-  year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24023305},
-  url       = {https://doi.org/10.5281/zenodo.24023305}
-}
-```
-
-The repository's [`CITATION.cff`](https://github.com/AsfandyarKhan72/PINNStudio/blob/main/CITATION.cff) has the same
-authors, title, version, release date and DOI, and GitHub's **Cite this repository** button formats it for you. You can
-see the version you have in PINNStudio under **Help › About PINNStudio**, or with `pip show pinnstudio`.
-
-## The paper
-
-A paper describing PINNStudio is available as a preprint on SSRN:
+If PINNStudio is useful in your work, please cite the PINNStudio paper, available as a preprint on SSRN:
 
 > Khan, A., & Mamivand, M. (2026). PINNStudio: A graphical platform for forward and inverse physics-informed neural
 > networks. SSRN preprint. <https://doi.org/10.2139/ssrn.7734940>
-
-Please cite the paper for the methods and their validation, and the archived software version for the exact
-implementation you used.
 
 ```bibtex
 @misc{khan2026pinnstudio_paper,
@@ -39,6 +15,14 @@ implementation you used.
   url          = {https://ssrn.com/abstract=7734940}
 }
 ```
+
+## Software version
+
+Each release is also archived on Zenodo; PINNStudio 1.6.0 has the DOI
+[10.5281/zenodo.24023305](https://doi.org/10.5281/zenodo.24023305), which you can give to point to the exact version
+you used. The repository's [`CITATION.cff`](https://github.com/AsfandyarKhan72/PINNStudio/blob/main/CITATION.cff)
+lists the paper and the release, and GitHub's **Cite this repository** button formats the citation for you. You can
+see the version you have in PINNStudio under **Help › About PINNStudio**, or with `pip show pinnstudio`.
 
 ## Methods and examples
 
