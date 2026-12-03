@@ -195,11 +195,8 @@ and each run saves its settings next to its results.
 
 ## Citation
 
-If PINNStudio is useful in your work, please cite the version you used. PINNStudio 1.6.0 is archived on Zenodo,
-DOI [10.5281/zenodo.24023305](https://doi.org/10.5281/zenodo.24023305); the same information is in
-[`CITATION.cff`](https://github.com/AsfandyarKhan72/PINNStudio/blob/main/CITATION.cff). A paper describing PINNStudio
-is available as a [preprint on SSRN](https://doi.org/10.2139/ssrn.7734940). Please cite the paper for the methods and
-their validation, and the archived software version for the exact implementation you used.
+If PINNStudio is useful in your work, please cite the PINNStudio paper, available as a
+[preprint on SSRN](https://doi.org/10.2139/ssrn.7734940):
 
 ```bibtex
 @misc{khan2026pinnstudio_paper,
@@ -212,17 +209,9 @@ their validation, and the archived software version for the exact implementation
 }
 ```
 
-```bibtex
-@software{khan2026pinnstudio,
-  author    = {Khan, Asfandyar and Mamivand, Mahmood},
-  title     = {PINNStudio: A graphical platform for forward and inverse physics-informed neural networks},
-  version   = {1.6.0},
-  year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24023305},
-  url       = {https://doi.org/10.5281/zenodo.24023305}
-}
-```
+Each release is also archived on Zenodo; PINNStudio 1.6.0 has the DOI
+[10.5281/zenodo.24023305](https://doi.org/10.5281/zenodo.24023305), which you can give to point to the exact version
+you used.
 
 ## Acknowledgment
 
