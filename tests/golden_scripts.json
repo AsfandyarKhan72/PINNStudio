@@ -1,0 +1,896 @@
+{
+ "F_D_1D_Allen_Cahn_0fbe2a39": {
+  "clean": "9f3fcfbbe00e835d8cab6ba40589bb6369c0073d7c38514200e5528ac9d36ff3",
+  "config": "646c9da3a0e52804d57413e9925b847c29e1eb931534d55f23e80d96974fab58",
+  "name": "Forward | 1D Allen-Cahn | Default",
+  "script": "74ee1c9120942f1a7afa2fa1b7b1f8a6e14a8afbd27d9571f74a0b09daf9715c"
+ },
+ "F_D_1D_Allen_Cahn_whole_interval_260795bf": {
+  "clean": "cf39912458c804f22d65d84b4d26ba5e1d3acd4a69e2919d19cb02a126d8cb73",
+  "config": "82e5d7fc9fb919a22e5fc24392832d5d45caa04bd81bca8d34a89da88c479c0c",
+  "name": "Forward | 1D Allen-Cahn (whole interval) | Default",
+  "script": "6cc820a6bf2be7b57f0f97026931432c8c2cc519b1ed428e5c562d6d03e5624c"
+ },
+ "F_D_1D_Burgers_7a0aceca": {
+  "clean": "2a08b2e5a8bbc06dae211e43e13a7a0223861e1d741ff2b532335775b4b57dae",
+  "config": "bb048ee0765d26cb62e09251d4ce9d45556655c8b9c7dddf8941aaa94043181a",
+  "name": "Forward | 1D Burgers | Default",
+  "script": "c9a4645fea3b70b643901a1905f885965cda0d96dce5d190ed07a7720d9cdd51"
+ },
+ "F_D_1D_Cahn_Hilliard_3386cf8a": {
+  "clean": "adefce22c1c8e4658ba9d73d6cd1d3d2e74b27b5436c3dab3a89a2117cab4093",
+  "config": "73d069066164eb9db31d62bdce31f80ac9a4f1a061eb7e3d3b56e1efd52eef54",
+  "name": "Forward | 1D Cahn-Hilliard | Default",
+  "script": "f00d397fd40822a297e8b5aca50f27cb6c01b455effbd67a8c31c9a6a7c633b0"
+ },
+ "F_D_1D_Cahn_Hilliard_Mattey_Ghosh_28d8776b": {
+  "clean": "cd3d3f9a27182c5a8702b760960425283818305d5d91f872cb33c995cdb0698b",
+  "config": "4e2f424ec1bf59bae8cc37f606f125edb01d7d2f10f8c9b8856aaa6e380a365b",
+  "name": "Forward | 1D Cahn-Hilliard (Mattey & Ghosh) | Default",
+  "script": "a0507ed663b1682955d4625e13494634f8d3726b59593bfd7e5c1326fb7287c5"
+ },
+ "F_D_1D_Heat_a8b473e2": {
+  "clean": "36773dc0ece7b0755af07a6e6768b583c834838277291cc144bed9bb9efc4b5e",
+  "config": "496d98b2103fe06f64bd05d5046f7543fa1620ad100269fcebb835d996dcdab2",
+  "name": "Forward | 1D Heat | Default",
+  "script": "f8fdeda9e34e45981de4f6f4fa280f0ae92d996783c1dabf1ac26fc88749d8bb"
+ },
+ "F_D_1D_Schr_dinger_7c183457": {
+  "clean": "429396a4d4cf78c0a404d93e6f3f30c35a510977c9668fda117998e67cc8a3f7",
+  "config": "d990186fc0f0ec9052fa0b33b6ef0f42342c54ee5426000652634e353369d12f",
+  "name": "Forward | 1D Schrödinger | Default",
+  "script": "d3a4d45a90afd7b2a45fca008d931873aa16a25121619e4ff9b5acfe7b80ab7c"
+ },
+ "F_D_2D_Allen_Cahn_Mattey_Ghosh_3f975263": {
+  "clean": "4e5d670c829fd9d3e5ccef2ab8a9bf9ecd15bec71eeaa51edec7dd450aea69d7",
+  "config": "e516acf9ed1971aa7d42587efb4af9ea6fb7c771d97f3b81e64c9cae8464993b",
+  "name": "Forward | 2D Allen-Cahn (Mattey & Ghosh) | Default",
+  "script": "782f7ab12085078043ab37fcc1b7892c45d057eabfa246ab39d2da4cd1b60e92"
+ },
+ "F_D_2D_Allen_Cahn_Wight_Zhao_ad9ee77d": {
+  "clean": "22f9346546a0fda747b538b660b61e848608064274ee033dfa7319367b1da134",
+  "config": "b3d9e6bd11b6bb943b519265fb8c0e51d6a27e328a9e560d08fb731e1074dac4",
+  "name": "Forward | 2D Allen-Cahn (Wight & Zhao) | Default",
+  "script": "be9dc581c52fcef0a668cba3d9bbb25806fc320385f4e97f4077c6a9ff5d18c8"
+ },
+ "F_D_2D_Burgers_Mathias_d8f39f15": {
+  "clean": "c1ae541af92ce51b19ab4d8dd5123e21cfe2f71ba545b7dc026387e13beb4168",
+  "config": "66774752e3d82fca56b01b391964e0e57480b75d8d287537d17e7025a45da83f",
+  "name": "Forward | 2D Burgers (Mathias) | Default",
+  "script": "8ac7b5f48bcc8ca2f607da1856016cbf3da8dbeff5cfbec465cde9fd4283bf26"
+ },
+ "F_D_2D_Cahn_Hilliard_Mattey_Ghosh_0fd176c8": {
+  "clean": "fb043eaea08b0571cdc99fce1f005d0bc35ac00638a42368230bb4fbccd2552e",
+  "config": "3f41576ddf6abf8965e383b03743cfd1f43e9ea3662120e8e8d63a1692da6fa5",
+  "name": "Forward | 2D Cahn-Hilliard (Mattey & Ghosh) | Default",
+  "script": "6810c0f00e534593acadb52fb7a0ec51500204e887d6a36d37519c0dd52d4c44"
+ },
+ "F_D_2D_Cahn_Hilliard_Wight_Zhao_a43a3786": {
+  "clean": "55225fb7d8df67473b2707e028873defc503534899457fb0ec8970bd335df4a7",
+  "config": "4721085e4325e22439bf13f1ac6613f162cabc0d304b59c25a89e646f1ee4680",
+  "name": "Forward | 2D Cahn-Hilliard (Wight & Zhao) | Default",
+  "script": "4abf48acc691152a120d0c85471464dde9e585905e83fcf14a46f97f692bc1cc"
+ },
+ "F_D_2D_Heat_6448eade": {
+  "clean": "5ef9cfcb262316f5f57a7323963d97b0cadbc59f9e08139cce37c4ad02fefd65",
+  "config": "bff745eaa4c5778cf28997b3b9780fe4ed4c7f330fc98fe8748d3325bfc5f3e6",
+  "name": "Forward | 2D Heat | Default",
+  "script": "0dd750cb52dc495c6feb2e273386e8e86473bdfef5be6483bb0aa7ebff3f2fe5"
+ },
+ "F_D_2D_Poisson_Disk_fefc3a10": {
+  "clean": "1c13be5e91f56c39cafaaff15257951298093986ecd30dafdc6cba19a7314c94",
+  "config": "99988ebbf557ed7ebe9edb5f3e94ff7e260d8cb538fe0d895e8c555e7f6a8336",
+  "name": "Forward | 2D Poisson (Disk) | Default",
+  "script": "2fcf2feffeeb8d8b6bcf13f45cd0426689d08d69686f2b65dd10e1e30dc2359e"
+ },
+ "F_D_2D_Poisson_L_Shape_7e4c80e4": {
+  "clean": "319d5ff2430895a5f67084287878b0bdba5c90185a7a854aac1669cc0b1bd9c6",
+  "config": "8b9aa852d15670e3952ef72d312b581d6d181c54802a56d00d674a0b4fd37bc8",
+  "name": "Forward | 2D Poisson (L-Shape) | Default",
+  "script": "6249ba49c48a28c436864ba87e51aba82b0f6fcb76cbc5e6ca39833a0270a851"
+ },
+ "F_D_3D_Allen_Cahn_Wight_Zhao_edcdf9f2": {
+  "clean": "667a0401ce37ba780a9064099024c4312cb6ab49970ade716a27e68d912c592e",
+  "config": "4b65dd715895ee4ec16622f233fef3ccd97075d32194c94122a89908891a74f0",
+  "name": "Forward | 3D Allen-Cahn (Wight & Zhao) | Default",
+  "script": "53a7c561decc93fb42acb4e436025f95dc38fcb068cd92960e7d9657c863895f"
+ },
+ "F_D_3D_Heat_140c2c85": {
+  "clean": "a30a62384c232a3a4b5c55851d9dc37038163e704df8938805e2a8115f486b74",
+  "config": "a5cb92f3bfa588d7dcd2c5346370cead2a68c0eeb33ef428f1602f445fc72ed5",
+  "name": "Forward | 3D Heat | Default",
+  "script": "e02171cc795716ec3d54b7102b5b7309413ad0ec835c00468b86db3b2e96e7ea"
+ },
+ "F_D_3D_Poisson_Cube_with_spherical_cut_out_f2ef6bef": {
+  "clean": "3735b15252ee745aefc59d012dcd47743b22a3dd6ab667ad4be6c71a71d988b2",
+  "config": "9521ce73a3bcdddcfe739f1407c81c52838296000ca929e8c232eee55549d9de",
+  "name": "Forward | 3D Poisson (Cube with spherical cut-out) | Default",
+  "script": "37e5dce2ecab4396fe1fc35522ea192967f8413ea6afde35b97b8c4632f04f2f"
+ },
+ "F_D_3D_Poisson_Sphere_0c78ef52": {
+  "clean": "f3c6bfa98c0d73c69483690c4d4bcdc8e131af95326d8bfe0defce03b4df032f",
+  "config": "6a0dbcdedba59cb33b0a273efcd35aa48b3cdb8a1eef0a50e045d1642967b2dc",
+  "name": "Forward | 3D Poisson (Sphere) | Default",
+  "script": "422be0e0a5e61edd336dae4c18c6ad10399e31c484fa955ccde2cc7c894ed047"
+ },
+ "F_D_Allen_Cahn_equation_d8a1746c": {
+  "clean": "66324d6ff5bc55a67485aff8fc2277571839d9c6e34d15d394d833681d7cfbd5",
+  "config": "daf259302a19adfe5b7a2e4f1395436a2d2f9977d4d56516afb6091a67e8c2b1",
+  "name": "Forward | Allen-Cahn equation | Default",
+  "script": "3e84cae60e78a1bbd763173ac7ea30d49317dcceaab4695f9621928f68cb302d"
+ },
+ "F_D_American_put_option_98c0f003": {
+  "clean": "22e4f0baf7ab2d4f916667ddf6823f6ca4abc834bcee8846b7a49f8a97baa450",
+  "config": "20ec43ba4b7fac814eaa20a4d729b43280424b9c22fee10a4877fff79ef14f1b",
+  "name": "Forward | American put option | Default",
+  "script": "e0e19dc868660adc0763426994b2bb2b3000091968e7f58c02e9cdf7e65c3073"
+ },
+ "F_D_Beltrami_flow_bc4b851e": {
+  "clean": "fb1c855dfba48eb25392be54c7cba59498670d0c8e7e8b4adb15cfc48f73d285",
+  "config": "d140d955515f4a321e098eb4be38f417e870d2721fa4d49e30dab03a311447cb",
+  "name": "Forward | Beltrami flow | Default",
+  "script": "55d7ceae916443f725130bc96722cced4e84b94c5b0f56f1ba0597df53d202a6"
+ },
+ "F_D_Black_Scholes_equation_call_option_9014e86d": {
+  "clean": "2f5f13d8d90495f11b810189d8fb75ae30ae12a3e61e891ad5f2e0cb067de7c1",
+  "config": "be14348cc9bdde68d23f9d66f14f2d00f42f097516c54bd30f884e0285026fa8",
+  "name": "Forward | Black-Scholes equation (call option) | Default",
+  "script": "5604c83462e693d065bc1c3fe72dfc02c942385f46f151bfe6aa01a063fe1c6a"
+ },
+ "F_D_Burgers_equation_with_RAR_70182841": {
+  "clean": "8a636313ee96bfbce36173224b7915b4dfc04547a3e10cb3b144ed87ebb2c88d",
+  "config": "789266d30f7620ee0be07ebb7edae8a743a62d5121d0e3fa8b0802eb1ed40f1f",
+  "name": "Forward | Burgers equation with RAR | Default",
+  "script": "e1542df001f13252964e9185b95c062881a7bbb18832bab0933413e977591943"
+ },
+ "F_D_Diffusion_equation_c0bda04b": {
+  "clean": "95087072b2e4b3e9c18590fad379a130fb9ba89ea06957e0f77bcc48f09fad39",
+  "config": "cb1badb8d793ee5d0bebe284d0a2226ec1a7e23e7c0daa2837cbeda814cfa06e",
+  "name": "Forward | Diffusion equation | Default",
+  "script": "e8525d8fe050c2e374ea71005aaf6803c192a1491790987cd9892c52e8b6c4b0"
+ },
+ "F_D_Diffusion_equation_with_hard_IC_and_BC_374d4b72": {
+  "clean": "047cbe9e35d300183ea83346772cbd557eb7e2d19cbe948f79dba7e3841dce1b",
+  "config": "9a65377acb60ef64c44e38dd905722706bbc01d8014a7dcc5900d7d8b017bb8a",
+  "name": "Forward | Diffusion equation with hard IC and BC | Default",
+  "script": "f6fef71769d4cd272bb62aa6cb2b0142487fd9244876f63fa4e3b138ddd112b6"
+ },
+ "F_D_Diffusion_equation_with_resampling_5b0fa5fb": {
+  "clean": "ee2f5f9d30b2a34ac890482b7250549976fa4156a97fbeb82450ffc4d428b68b",
+  "config": "751cf63d341ec2bf3d1d2ad22456ca78929ff6d4dfe6a38014364ac196f7404b",
+  "name": "Forward | Diffusion equation with resampling | Default",
+  "script": "85d9d1b72d9e3b6f6248ed7e1ee91742061f6d0eb16f6fd4900012f81d871f5b"
+ },
+ "F_D_Diffusion_reaction_equation_33476a4d": {
+  "clean": "c63ee9203a8319c5a7e62298fefbabaac182018ebe80f91aaf0054b6c2fddf77",
+  "config": "5e50d8900b46c5c04675e32ef8214890b5a80ee6c466535761a79831cb77f0b8",
+  "name": "Forward | Diffusion-reaction equation | Default",
+  "script": "073afa83a819258dcfccf7d10e72809252717c277c3092a968b34ef239189ae1"
+ },
+ "F_D_Euler_beam_46066a42": {
+  "clean": "42d814959dfc0b73dc5e55c665df91dd198e158eac6d7398ecb1c22c15258253",
+  "config": "3b0514f0c314e748049d9178377d402381fbf784edd7d69c2dc3fc2dbfebe231",
+  "name": "Forward | Euler beam | Default",
+  "script": "c47380569dbe46efe9b08cfa0d5a6fd50b8e0652105ba7c995d62c41e5976a03"
+ },
+ "F_D_Fractional_Poisson_equation_1D_fd5d8351": {
+  "clean": "8f67e766389b45f72b0287187afa15899e43088ffcabe1a5ff20a0ef3fc4b8f0",
+  "config": "4a93293d3661ec2234e519fb7547593bdfb6980260f44591385bf18f1b8e26c2",
+  "name": "Forward | Fractional Poisson equation 1D | Default",
+  "script": "62ce42d5995f62e060ca5a2eb0f7ca0ca220f0fad3040abdd35d2933b241ac65"
+ },
+ "F_D_Fractional_Poisson_equation_2D_203a251b": {
+  "clean": "cafd7102e2d40dabd280140e5a4e76b6ae3e8f20a407fb35f6cdc0bdeeab90ae",
+  "config": "e86d5ae47cab70d531a88ddd086d26337bccf0a447f80be637ce6efee2bbab89",
+  "name": "Forward | Fractional Poisson equation 2D | Default",
+  "script": "722748b326ea44fee2d8575ad7ed419003364a7c6e5ae1d807a5f7caadcbcc2d"
+ },
+ "F_D_Fractional_Poisson_equation_3D_e061fabe": {
+  "clean": "c1aced68c1a85eeec0dbe6f9f2f93f008a059d1ce24f6be748c54c4e755a760b",
+  "config": "98eab1bbcb47fc5d1465f2e4a42ba774be87bb89067b0ccfe04709da4e12f33c",
+  "name": "Forward | Fractional Poisson equation 3D | Default",
+  "script": "07ffefdcd9e31d48ce9eaaad2101099ed706dcbe69ab5bbbf6dd233ab988628c"
+ },
+ "F_D_Fractional_diffusion_equation_702ce80b": {
+  "clean": "b040650bafcb7b64ff92b63b1c83dd6fef8d9671587a21d52019d675012b0403",
+  "config": "1134d7b35e92d44e38189783a9eca49b0c407bb01f49f691366abee1d64b2adb",
+  "name": "Forward | Fractional diffusion equation | Default",
+  "script": "99d6e07874c52d8546aa87f197abc4dcee705ace5019186ee9e84adc2dccb33b"
+ },
+ "F_D_Heat_equation_d1a77ec9": {
+  "clean": "8bab8f9c99b0850a61d7c1c8e445f53ed03ff5aaa70bb38a66c947e02e957de6",
+  "config": "b9dc33770c70265f72d87ee64b6af469a9dc711bd6eefbef7369e72363494744",
+  "name": "Forward | Heat equation | Default",
+  "script": "8dfb494e4a2fcc0ab5eb1b30e1d8c04d80789b40dc73ca69e9a6d9f25a5d6d28"
+ },
+ "F_D_Heat_equation_with_resampling_2a5e4b88": {
+  "clean": "1bf3850867d122b3485d26e2a328177f22bcd0f44603b99e6c25b86eca132466",
+  "config": "46e6014dad2fa9fa501fd820d9176f9ab71c61a92afdb86f4b3dc1d53e3b6218",
+  "name": "Forward | Heat equation with resampling | Default",
+  "script": "f6d0a551f2f616743874a2cb5a1a5ff1e12c7a6464c5f45c0f478c2d9d858181"
+ },
+ "F_D_Helmholtz_2D_Dirichlet_d46ad7c8": {
+  "clean": "3071734c00a19a5cc84d41cda40e07b417cfead241a60cddda99f44fc160434e",
+  "config": "f1f994cefea9a848b36bc2e931c87e9f553e48915b05c4844b723e40f458ab7b",
+  "name": "Forward | Helmholtz 2D (Dirichlet) | Default",
+  "script": "82737e5535fcbc9e841b92353746f5152aa2fc1b94f16007ff66befb61b570c7"
+ },
+ "F_D_Helmholtz_2D_hyperparameter_optimization_f2e1379f": {
+  "clean": "60d5dda1fe65c52e7ad9ea43e37f737e7c38024c5866ca3971709495772df39b",
+  "config": "cc59f1016e55dc24dcba5ee620de3cdea9c3fab4c04695a0421a5fadd03a4316",
+  "name": "Forward | Helmholtz 2D – hyperparameter optimization | Default",
+  "script": "c8b2bc0669f31dd137f07bdb750f6ddff9ddab999ccbd6b19c447fc22591d151"
+ },
+ "F_D_Helmholtz_2D_with_a_hole_1ab26c21": {
+  "clean": "8f9e159f6805a8dbab6ebac715723d5ec993d8a1cb2a491af862c03bc3ef0cbc",
+  "config": "aa23d1e7bc3db6bf05b18bb05525c2289b22c042a6d80a9bfa47cd2ab3c28aa7",
+  "name": "Forward | Helmholtz 2D with a hole | Default",
+  "script": "da5108eb366af10e2a2dd19a09bb4b451b1d44a76e69ee660aaacf5a1a67669c"
+ },
+ "F_D_Helmholtz_sound_hard_scattering_absorbing_BC_719617ab": {
+  "clean": "be0473f27a05489cb0aa822e1a35d1ba6b64ba5d22725dd753a90fd2b79ea2f9",
+  "config": "613a016372556958f54ada5d635bd5c3b62df30d34d5f4cea1e4c0281878ceb7",
+  "name": "Forward | Helmholtz sound-hard scattering (absorbing BC) | Default",
+  "script": "32d0245439a1033d7adcc1a4b5edf0bc2c46fb9dee13f68eb17a6c7a40571f15"
+ },
+ "F_D_Integro_differential_equation_de724029": {
+  "clean": "27a74befb25909a5c0bd61208ebdc175fecd7505297a6a77d38279cb2faf3a30",
+  "config": "a36e1238e79a31751159c507e3a62244c27258678d7fe39faa91605d80f0fd86",
+  "name": "Forward | Integro-differential equation | Default",
+  "script": "42dfbfd9647bbe1c053d38cdb7da0bb960c6939893bb61525c48ea210ab79d68"
+ },
+ "F_D_Klein_Gordon_equation_11338ac9": {
+  "clean": "306dbebe1d360281571dc242753598f7ecfb9bad56d078c34c7bc98b2f350969",
+  "config": "6c5f79074a7a17895fea1d804d269a6024598c86b48b67603c5c75cf896a367f",
+  "name": "Forward | Klein-Gordon equation | Default",
+  "script": "3c79a1db33ce785750d8ca31bfe2fea0e3c1218b374c0a157f086889609a4ee8"
+ },
+ "F_D_Kovasznay_flow_42620bfb": {
+  "clean": "6dc23fda4ee57031b6b5528d6c7ebd25e9f6c8549d67785bb9a3303271e1f8bf",
+  "config": "d494887a16992ca34fbcdc26f33846ed8d706267d643e8219d031ebcafc17516",
+  "name": "Forward | Kovasznay flow | Default",
+  "script": "aa75869e9545d726a133ef4412ba7e217db3d32e2c8b1b7b5ebc1a53c5bd7659"
+ },
+ "F_D_Laplace_equation_on_a_disk_e8456c0b": {
+  "clean": "e31806609a8fa6df95d89b8118a1156a67101879b6f39fb5c8395c45f5c510e2",
+  "config": "42765a820ef196e5f75d0b815834915a7434870d43d4563929e67542c00a598c",
+  "name": "Forward | Laplace equation on a disk | Default",
+  "script": "921fefedbc2f585516d0aa1ae4458c863ec098bbc288c15dae3e94037caf218e"
+ },
+ "F_D_Linear_elastostatic_plate_6c82698e": {
+  "clean": "88df559c17994b5564ab67640702cc88d4164c80bec8383fb89680fc77399bd3",
+  "config": "e19e8cd558ff1d71a2f45362622acc0bf58bdc8e65985735bd5f199838f15ec3",
+  "name": "Forward | Linear elastostatic plate | Default",
+  "script": "218da1b473790ecee0aa514879a2272363f6972f8552f01acf2f5b0ba0de25e1"
+ },
+ "F_D_Linear_elastostatic_plate_soft_BCs_35945898": {
+  "clean": "d3de1063ecfe982ed93eaa99d9eb59d7f37bc8839ed1b46c53cf4481ee564bda",
+  "config": "3ecf64575cd69a5986e614f00ae11498b792c33eb1cd888e6c96e52bd0c0419c",
+  "name": "Forward | Linear elastostatic plate (soft BCs) | Default",
+  "script": "a9d4e7e0ec25e6c29393091def5aa233142baf21e02940ed62df51c2a0ed9c6c"
+ },
+ "F_D_Lotka_Volterra_equation_a8dab457": {
+  "clean": "aff43e0766cb9979728c891300299ca966dfcc6c69c9fc8f8b02841d68c8466a",
+  "config": "3f0589c41e5ce89c145e5ec7e5c8bea382ad993beaf4ea1c78667104eb22712c",
+  "name": "Forward | Lotka-Volterra equation | Default",
+  "script": "f2579852076230be7ff40f8ca35fb531e744af1ee94f4a4d072d3374f19988e2"
+ },
+ "F_D_ODE_system_cd336a6b": {
+  "clean": "c25b6a31d36babc3ccec9f7df334082da084e1c53493c181a53df44d4965fb89",
+  "config": "aa966f945eab5365b02e73e0df4ab5c1c1fb9c58d4ee01f57d2d8c0078995767",
+  "name": "Forward | ODE system | Default",
+  "script": "404131eb87fe2cb56a2db73cfaf869e6b266408f3d50b3dd736aaf12086ddd85"
+ },
+ "F_D_Poisson_1D_Dirichlet_8be580ec": {
+  "clean": "99cddfad4da736727b0eddf9c3bef6d7db2516347bba52f9c080edcdeac7ace7",
+  "config": "61aeb4b471697aa7a24c0ba7c670bdef3d24e862cec4c5e0eca1711f7a582f4b",
+  "name": "Forward | Poisson 1D – Dirichlet | Default",
+  "script": "b497cbb1323b508cfe2699d89d02abfc4e50b9d3fa7c9177006ce68d3dcfe36b"
+ },
+ "F_D_Poisson_1D_Dirichlet_Neumann_4aa3527c": {
+  "clean": "2c30431985b0533c2b42d0a0506e30649bc1a895e2fe801ab55a8bcedbaa9b8b",
+  "config": "38cc04ad2a6e176ba55c1cf327540a6d46984d642323bd814598aa04eeab5e81",
+  "name": "Forward | Poisson 1D – Dirichlet/Neumann | Default",
+  "script": "550cbee54b43c5ae4167ba315dca9c9fa9a41353d201236db90ab89ad4396c97"
+ },
+ "F_D_Poisson_1D_Dirichlet_Periodic_f0d48568": {
+  "clean": "92e4f820d8208c8e3beba7b0ff7143947191faf180d97e81db168f7c0c4f1655",
+  "config": "c9a5800caf15fd8afeab9019d65abbd16431d9bf3c5edeae6e6ccf1cba826c66",
+  "name": "Forward | Poisson 1D – Dirichlet/Periodic | Default",
+  "script": "15b090f6478cf5313f44621b5db2ba780a27bf73a2fb4644f3fef7c160e755b4"
+ },
+ "F_D_Poisson_1D_Dirichlet_PointSetOperator_2f9ea228": {
+  "clean": "cadd816854470cc61591fdd433b93492a03be617342a1b3e8913ca276c1a5b44",
+  "config": "b6665021da59d1de59294c092a491279de13d49cafacbfa745f8d1b0657c8029",
+  "name": "Forward | Poisson 1D – Dirichlet/PointSetOperator | Default",
+  "script": "e4919e59c31abd015d55f35b253cff8ce121c5c3c75bb367e3e04cc4ddaaa77a"
+ },
+ "F_D_Poisson_1D_Dirichlet_Robin_8e041bb2": {
+  "clean": "bda8e0a56e92e88bb85677f6c5baf2ac8bc8ba46373173fc22982f90da8b8009",
+  "config": "eb22c420b6c924675580e16d5b70c28c8485b822250671ef2a5ae1117fd2bb47",
+  "name": "Forward | Poisson 1D – Dirichlet/Robin | Default",
+  "script": "b4a4f78ae552fd5046cacee5cc4a9c46c929e666fc805d4b924994f277a185bf"
+ },
+ "F_D_Poisson_1D_hard_boundary_conditions_899096ce": {
+  "clean": "b84ddae4e0479f2f2e5de5a69cdcb4bbfdbac9c4e00a01d6d1b30bca36054644",
+  "config": "8047c4422a1e9f54536710c5efc28bede598d5905f4d08b5914ac216d4fa37e9",
+  "name": "Forward | Poisson 1D – hard boundary conditions | Default",
+  "script": "c0644d095dd64c218605f8ba94c3d7694ff4145652009895f8044d2832214d74"
+ },
+ "F_D_Poisson_1D_multi_scale_Fourier_features_bdc8b860": {
+  "clean": "b13ba234540eb5e82d1846a2820fcd92016d55c5da2e53251ba06a7fc1aa62b2",
+  "config": "ba4d19b5a1e7c59db153828110b89545e65be1738b3a355777f848c19f005fc6",
+  "name": "Forward | Poisson 1D – multi-scale Fourier features | Default",
+  "script": "92d6e7dcb22ad17af60f95a6796461ac444b2ec1d9455735efec78182935853e"
+ },
+ "F_D_Poisson_over_an_L_shaped_domain_a6f01e20": {
+  "clean": "86082d14d013f7f73131ab6d0a03f93f8d4deb718cf2e92ed6352d89e8376467",
+  "config": "3ce7a91c51776ba547aa88b91a499c392b33ed189feb7abcabadfefaaa25db1e",
+  "name": "Forward | Poisson over an L-shaped domain | Default",
+  "script": "64459f18ca849ed63a0b33b3ce18c2569f8fcdae8e0eddf25f97087f85fe2db5"
+ },
+ "F_D_Schr_dinger_equation_cf193ab4": {
+  "clean": "25003cdecb75381ab714956a3fe8d5ff0263b4024c35fd90cb98dfc9dbb09876",
+  "config": "561cf6e9373433b145a9d9036431330c62eeb3a7c18509c2927b389a3d1a456a",
+  "name": "Forward | Schrödinger equation | Default",
+  "script": "8a71b3e26b6b7bcf92758dd72f2a5c1b91f2cf1878611c24687201c23602adb0"
+ },
+ "F_D_Second_order_ODE_13d885a9": {
+  "clean": "adc672ff9e683c6352bb028a2393d2e02c070b22be1745daac662dc0f9edf3da",
+  "config": "5daae185265f220bbbf6b2247766c5614d273d2f27ab9d0c04350c25bfeba3b8",
+  "name": "Forward | Second-order ODE | Default",
+  "script": "6e4aeb2c5b15485f06446c0367c40763a607ff5d9e45bcf2f6f6162543609c1c"
+ },
+ "F_D_Volterra_integro_differential_equation_74c636b1": {
+  "clean": "a3cfb22b9bed52bf8152f4934987b0c4a6b6fd4da12221956db14d2a2441fb97",
+  "config": "3f80a259dfcbce53da0546138decf9560520a115c3f62679132cef152344345f",
+  "name": "Forward | Volterra integro-differential equation | Default",
+  "script": "1507c62a72391968c8659b78303ff21627e6a62e5ff449438aa39d0322ad8306"
+ },
+ "F_D_Wave_propagation_space_time_multi_scale_Fourier__06aa5112": {
+  "clean": "07c8580f0e2becc89f953d7bb1d86c9e63f77b68278867e7ac6d1d01ce63c435",
+  "config": "2ee3a9381e94e2c821c0728d6c51da12e2790fd1fc75f9a1ed4f0df7a0874487",
+  "name": "Forward | Wave propagation – space-time multi-scale Fourier features | Default",
+  "script": "cf826a4a0569632c051e7144e887d2f3b3d307d32e6c1b1db8eccaf416fe71d4"
+ },
+ "F_T_1D_Allen_Cahn_1a65c103": {
+  "clean": "092cd1d32e8b78f0096e0c12bc9c56ef65662c1097046501d58f945b1e2d34e2",
+  "config": "4d1db8694f2fb0923cf487017bebb6328da7c2935016abc1d4d230189fff1384",
+  "name": "Forward | 1D Allen-Cahn | Tuned",
+  "script": "8a7309a150f5031e2607dce790c3608309184da07b470eeb862e733ba6a23d7e"
+ },
+ "F_T_1D_Allen_Cahn_whole_interval_2ea7e7f5": {
+  "clean": "31c1a6e3e116ed14b38c88441d636c0095a1c3d860dda043ce9ad1e49144929b",
+  "config": "250c1075e629f3a28878e8b1ac6d3f5c36d7eda502462c22f8cf6acb903232bb",
+  "name": "Forward | 1D Allen-Cahn (whole interval) | Tuned",
+  "script": "acd0a3861798e58669f689b9fcef44452ce3a1b68ca56ff9662daf530ccad72a"
+ },
+ "F_T_1D_Burgers_5c421049": {
+  "clean": "2a08b2e5a8bbc06dae211e43e13a7a0223861e1d741ff2b532335775b4b57dae",
+  "config": "bb048ee0765d26cb62e09251d4ce9d45556655c8b9c7dddf8941aaa94043181a",
+  "name": "Forward | 1D Burgers | Tuned",
+  "script": "c9a4645fea3b70b643901a1905f885965cda0d96dce5d190ed07a7720d9cdd51"
+ },
+ "F_T_1D_Cahn_Hilliard_9aabdb99": {
+  "clean": "45bc99cd7e2e4ff2f9f1505165071040b0fd3850c8265559115b75d28d2cd4f7",
+  "config": "8b6bce381968a450fdc72a3adcd6117e186e1ebfc9a72b9e74de934b2ba17bc1",
+  "name": "Forward | 1D Cahn-Hilliard | Tuned",
+  "script": "cfd66c3792ec4db8d7bedc62a2dee836702cd0614b034a4243e9490e63bd682b"
+ },
+ "F_T_1D_Cahn_Hilliard_Mattey_Ghosh_17cb3d43": {
+  "clean": "7aad4ff2882116e799c41753b5fa71355917fc2dbf47f006c8aead60caae966e",
+  "config": "83bd1b62e888600c104de20584c1036b7324c5773d271c59ab85c2064af68888",
+  "name": "Forward | 1D Cahn-Hilliard (Mattey & Ghosh) | Tuned",
+  "script": "e4d0b088c67a09b2b2ac0a540bdd871942b2ac0cade1549f2a1c019837683ca0"
+ },
+ "F_T_1D_Schr_dinger_a70afe70": {
+  "clean": "c5aecafb104f51f878f17defef1aeac29acc8a8a991635d9e6df9d62d0fa4e1a",
+  "config": "3b9aaf7859f586df5c41facb047f14d5d1eeb5619a2e1714de7f70b53b11e6ba",
+  "name": "Forward | 1D Schrödinger | Tuned",
+  "script": "0949f7b2e9c1ad248808ab35b5309db0e4b6523ff6ab143b5b7e33a96ab9c7dc"
+ },
+ "F_T_2D_Allen_Cahn_Mattey_Ghosh_1afd0f14": {
+  "clean": "6836d1979a91bd0e59a52ef94cda2eb900f6732c2e0c6de374ee535b79a06c53",
+  "config": "23c39f332369c49e81bec38dbb808e9ee0938a2ee4610578777d6b934ec94f3f",
+  "name": "Forward | 2D Allen-Cahn (Mattey & Ghosh) | Tuned",
+  "script": "8d256241c427731f939cdef7f8430d9b18201e317aee6c5fbf7cb3333920a603"
+ },
+ "F_T_2D_Allen_Cahn_Wight_Zhao_c36de72e": {
+  "clean": "ff07a7664fc601b7701f779df64fb95a0b9816f2fb4151dcf8d4b2b673cd07b3",
+  "config": "7f071edfc0fca246755cbd55c06f884f4104e9a87ba375629bf986d8ff332adf",
+  "name": "Forward | 2D Allen-Cahn (Wight & Zhao) | Tuned",
+  "script": "a6dc522c6acdb85c99d0dded8a81f6690a4b733a04da7548a1bd10211d518b9c"
+ },
+ "F_T_2D_Burgers_Mathias_ea89381c": {
+  "clean": "0b67e18079c5095201644660cf852abe1cf401b6cfccb43600e4f8e70f2aa3e2",
+  "config": "33c7ce229dd5e80d022655d52652a35556c5040fee855cc70c373f7cb8a532e5",
+  "name": "Forward | 2D Burgers (Mathias) | Tuned",
+  "script": "e02448a0f5ed337402d29397dfb9ab98a619b8e0adf8bb048923dca2fd2c0b01"
+ },
+ "F_T_2D_Cahn_Hilliard_Mattey_Ghosh_c3bd2add": {
+  "clean": "cc700960fd224279bb30f32ad63a6245279692e564d2f53e3b0dc43b54745b84",
+  "config": "a013d3915fe56fbaec9a3d844b6dde930cdc0390eafb7373a1e2dd328b60a9fa",
+  "name": "Forward | 2D Cahn-Hilliard (Mattey & Ghosh) | Tuned",
+  "script": "602e1b343fcd55e5651c9eb422847870d09b0fb2f28a3224600abb5a5c73ce40"
+ },
+ "F_T_2D_Cahn_Hilliard_Wight_Zhao_dabf781d": {
+  "clean": "5764bd679dcf81dfa725552af53d1197f63b97f88da471cec397a3f9e35c392e",
+  "config": "7340afe65e181156413f9a8146e44feb915f8d27f2349c5f42b6752d97250559",
+  "name": "Forward | 2D Cahn-Hilliard (Wight & Zhao) | Tuned",
+  "script": "0edc617ca39ffc52d3670b5b2b57bd3a7a5a43acd77c5e29e454693ca2ae7ea2"
+ },
+ "F_T_3D_Allen_Cahn_Wight_Zhao_a26af232": {
+  "clean": "3af955a464cedb1b5c2ecb49243430fd5cc9bb59806f9c606043086b3035801e",
+  "config": "dc01db511ba1f76e77bd50c472ad473b6d254558522d37ba9c44ca8df78f2be9",
+  "name": "Forward | 3D Allen-Cahn (Wight & Zhao) | Tuned",
+  "script": "9862b532ebab43018ccbd14d06a78a1ba647f5df4f32da03d8ff5feac00092bf"
+ },
+ "F_T_3D_Poisson_Cube_with_spherical_cut_out_5f5229a4": {
+  "clean": "d694e35365373900186d5d4154ab2ed00082c5eef6880f644dfcbbb4e7d5088a",
+  "config": "53c78a339805af4b2b76562d8799300b0ad8f885ee1721ab4270f915e66fe9b7",
+  "name": "Forward | 3D Poisson (Cube with spherical cut-out) | Tuned",
+  "script": "a7fbedd1eab993fb43d56e5748af644c6838a1a7c2c9a898cbbfb5fbce2ccc87"
+ },
+ "F_T_Diffusion_equation_2be99f72": {
+  "clean": "4ab48575dce7fe59fdefea8d88315a7260200e74d4ad50a653122647fef90554",
+  "config": "cc51d0b20e796d4a331470677a8ddea69222a3de7e8c1b7d4baef4857097e772",
+  "name": "Forward | Diffusion equation | Tuned",
+  "script": "0d1c42672f0717564963eca1ae4173c5557f58b2bdb4aba162919126e1d750eb"
+ },
+ "F_T_Diffusion_equation_with_resampling_df236ed1": {
+  "clean": "259413ccc29465f77d7082cba28519f574254cc91fb83f769c43362c1b5cb779",
+  "config": "a1cd9f9336b7f6c949de75175865986dde39c1a63842debe3a37a762228704ea",
+  "name": "Forward | Diffusion equation with resampling | Tuned",
+  "script": "919594d3949d9fcd3f31d475c060a72b8c2221186be9a85c5ec2b01683076de4"
+ },
+ "F_T_Diffusion_reaction_equation_b3c63148": {
+  "clean": "de406da1da7be06730d923026148991fe5979a90122e56c143752d7b64c58776",
+  "config": "92874a4b3ef49260d1fbffdf40ed4ff5fd42f2f2b591320de680069a233537cc",
+  "name": "Forward | Diffusion-reaction equation | Tuned",
+  "script": "b60af76203b0bb6027821437749ed3cd354c4133a56efe3273fc394154ee0343"
+ },
+ "F_T_Euler_beam_3c32cef0": {
+  "clean": "29d58fad263f7ab88a9bf90c33368e0974d1ddd53e4fa28de225d02c74031e09",
+  "config": "dfe132f9b035050882c17fcd2d6a2f3d61204d2c559ae62471a9edab794e4703",
+  "name": "Forward | Euler beam | Tuned",
+  "script": "9413feb1c545eafb845d343aab68780932c73e1f71994d2c48358d8e16d4cd44"
+ },
+ "F_T_Fractional_Poisson_equation_1D_c473d119": {
+  "clean": "625ea4ce0d44dd42b42012825453e0599f58e356fb0854d51a088144abd57348",
+  "config": "5dc52c5e998339e2c58e74ec9fc6d58d48b782b3e8a46c49b7fcc5dbfb7b7904",
+  "name": "Forward | Fractional Poisson equation 1D | Tuned",
+  "script": "da9e80d58c84e4a834212d31bcb7f63ebef50445ce1f42cf620ebc25eff28a38"
+ },
+ "F_T_Heat_equation_1a0df14b": {
+  "clean": "d6d1a22d6cf863da2cfb8e5f6032a2b85829a0becb4dfaaa7fdaf7972bf23a99",
+  "config": "fd059d376ae53275b66ae43c97582734748ed0343203023ffa6350e69e01a0df",
+  "name": "Forward | Heat equation | Tuned",
+  "script": "1e774d8df50b6c54ed0afccd163302dfd58ef625284bf2e439ff896d897e946a"
+ },
+ "F_T_Heat_equation_with_resampling_e7c71765": {
+  "clean": "adeca5fde7e9b69c9d3ad663e35169a126f864f3f1f8898096ed0c3a17001998",
+  "config": "8f91437c74a00365fbb4bd432b57d8af1d61b595ae87e594e0023d7d3578b786",
+  "name": "Forward | Heat equation with resampling | Tuned",
+  "script": "303d1e5417378d3396417346cb8ceb111bd58ad68fd399d8d5d55962228febe2"
+ },
+ "F_T_Helmholtz_2D_with_a_hole_4ce8ddf3": {
+  "clean": "ce12c1c9d2b55c1e2962fbe1c32e5f35fc936a31b65acf4c3491b793ca4e73c2",
+  "config": "c86dbd2a307293b89f718b77c40790902778e6cb9ddf5d460ce57b37dee81a6c",
+  "name": "Forward | Helmholtz 2D with a hole | Tuned",
+  "script": "f50319e1164ab5376695afef96d83543f30dae22ade4f5e4d0957c9b7e581973"
+ },
+ "F_T_Klein_Gordon_equation_52dde3f8": {
+  "clean": "9d8082eb62005f6135424b7651d0b185a8a8c937444ce5b256a9da87ed1ac90d",
+  "config": "8dbe50b829d5b0512dc382f4af230abf671c162816caf7c31cd0afb729ef6b58",
+  "name": "Forward | Klein-Gordon equation | Tuned",
+  "script": "cef0a00ae83a227fbd21f6dbec2f1e4d6c30715ff917d53e66bcba7ab24fe246"
+ },
+ "F_T_Linear_elastostatic_plate_39b6eb2e": {
+  "clean": "bc3f7157c703dd81a52d83f5412ed18375acd7beb16f5ab9ecf92ebeb7f8f489",
+  "config": "9d3e952a48b1483547dd3ec8dc4a74aac8ee3fed37aec7de30451a660a911388",
+  "name": "Forward | Linear elastostatic plate | Tuned",
+  "script": "5bcfba4ab97f75b34b16b111492da34215ac321581e71b564a495b25472f3af5"
+ },
+ "F_T_Poisson_1D_Dirichlet_Periodic_7238c566": {
+  "clean": "5309df4c324b0e1139ba092eab92212c1ee40cc2e1f3e18ec316769c528273e3",
+  "config": "d3a8652e10adda42799afa9a5082015bd418d01fa50fa221446d5a513cc56e28",
+  "name": "Forward | Poisson 1D – Dirichlet/Periodic | Tuned",
+  "script": "78f237fc8256d2e046a343d2e45e466cc77733c28e84b3ed0f562a4fce26829f"
+ },
+ "F_T_Poisson_over_an_L_shaped_domain_6a947aeb": {
+  "clean": "d71d60865a0a74659d7679a54b8847a4a4ec191a21a2ea24e67c542c6c08264b",
+  "config": "42441e95d306c32e42f8921ad1fc47c95761a8a953535ce8cdd0a7ea67d86836",
+  "name": "Forward | Poisson over an L-shaped domain | Tuned",
+  "script": "4736572e7a18a482997bec7de35e20655f156957a73fcee9a41488e357a16eab"
+ },
+ "F_T_Wave_propagation_space_time_multi_scale_Fourier__c1eff0c4": {
+  "clean": "062c3b9f92f5caeda405ba99ab21bd97b6117ea486e6e6e54889c8bab715f309",
+  "config": "a3c0d9c65b64ba1a90d7e9565ca5a97bb2c134715162a4bae1b1f8a846f56861",
+  "name": "Forward | Wave propagation – space-time multi-scale Fourier features | Tuned",
+  "script": "c54cba173af4cd0d23fdd81ee4a29b3e469eb6762d4629a51fe6832e2a20bf7f"
+ },
+ "I_D_1D_Allen_Cahn_92c98069": {
+  "clean": "1ad39c0fb58ca2d4e8956d584701f795c339ae89427eefa55f4992236f5b10ba",
+  "config": "0e02e681bd24b49979e84284c0896a9bef2ef2db4692178ed68b9168020e7be1",
+  "name": "Inverse | 1D Allen-Cahn | Default",
+  "script": "de0ebe6fc9e27508776bc985fb43995e923b3bfcadb765b8becf3ed5de9c2ef0"
+ },
+ "I_D_1D_Allen_Cahn_whole_interval_e7a07a0f": {
+  "clean": "dabbb7d2315618aae9c316fd046d4edf3a8c8a1ca2450aeface832cbd89e4523",
+  "config": "fde441988573352cba9782992de351b339f3d3e5314ced737e8e936591eb6e9c",
+  "name": "Inverse | 1D Allen-Cahn (whole interval) | Default",
+  "script": "400c9136f5f5561a85b9a94c60cc54840679812f20a04b3bb04f0bbaab016244"
+ },
+ "I_D_1D_Burgers_5711d10d": {
+  "clean": "77b463342e8f7fdf69c328a50faa0ab93477246f7428a82947cf8cc4b73b6803",
+  "config": "8808ff570f73f82a7f23e4173253a529ecd487f82d382f2668d92ec4eba8b206",
+  "name": "Inverse | 1D Burgers | Default",
+  "script": "cf1a91408d3507c3066e55f9a47f6238d82962114aac8ec22dba2fae71e5d4d4"
+ },
+ "I_D_1D_Heat_65781a44": {
+  "clean": "aca1437ed3f14a954e75ea00b0baa63c9df94f7ba8294b18c865d4848a07e643",
+  "config": "230d04eaa501fe4910a539bad821209b93cca96932d90ebb17e828f41666237e",
+  "name": "Inverse | 1D Heat | Default",
+  "script": "713e75f22d378ca1b8d7f7aece963e4781f2180a1b92103ba197e700ca1dba39"
+ },
+ "I_D_1D_Schr_dinger_78e2f84b": {
+  "clean": "264e0d43e30ed69fb775c3dbbc6826ee342bbce069ed65375744b52a5d34f687",
+  "config": "a702f57ead0949fbff3f08327a566dc8700ad3866e42c9f7f01c4cf24820e2ef",
+  "name": "Inverse | 1D Schrödinger | Default",
+  "script": "40a766764c76e5c837a64a7803d4d40feb675af587ca219e22787258336bc244"
+ },
+ "I_D_2D_Allen_Cahn_Mattey_Ghosh_20cb4a61": {
+  "clean": "9ed9f090e559a3b49b48a0d1eb0ed59aa20d6ffcb75d50a9d73d3dacd2016555",
+  "config": "7979e27d1e0505c202c214711a13d0037a9d6f4ae11d07fcc5309a706a715017",
+  "name": "Inverse | 2D Allen-Cahn (Mattey & Ghosh) | Default",
+  "script": "adea0c8a18d125086888f97360db5f7fa4cdd925235aedd47fee2041e78feb81"
+ },
+ "I_D_2D_Allen_Cahn_Wight_Zhao_e4c19bf0": {
+  "clean": "9583e4e079ca3dca0f8403fef412cbfb05aa50a5c3f1839cbbb46522b78279b5",
+  "config": "6f28384ef48e28aee87f15ca5a5af183b79a4d0d5be49255fea9ae17da51dd07",
+  "name": "Inverse | 2D Allen-Cahn (Wight & Zhao) | Default",
+  "script": "80f7ff892bafa4f3dc406fa368fe3df1784cf946dfe1d290394029965bb3893e"
+ },
+ "I_D_2D_Burgers_Mathias_8ac6e094": {
+  "clean": "d393b70322e28cc47781aaf558b00a24ae3bb8239cc9de5350dea2aa5b572548",
+  "config": "3c60b41220f33d08ae640cf4bbf58d170ad221862be52da22db00fd3641e4671",
+  "name": "Inverse | 2D Burgers (Mathias) | Default",
+  "script": "17a5a025ed33b00dc9b5afe10dcba19f5a7714ee21ea79f1d6556d417128f29c"
+ },
+ "I_D_2D_Cahn_Hilliard_Mattey_Ghosh_d74b6624": {
+  "clean": "1dc154408ee12af8d5684f3f5c137da4879ba040b037d236b168db8119c22362",
+  "config": "abb0b95f826cb8cc205442f2a69934308e93ecff4c74c8218e1ea8962938b70b",
+  "name": "Inverse | 2D Cahn-Hilliard (Mattey & Ghosh) | Default",
+  "script": "2c34b862d17dbafa33f15c0566ac9604237bcc138969abfe5131c64e089f21fb"
+ },
+ "I_D_2D_Cahn_Hilliard_Wight_Zhao_9433c272": {
+  "clean": "7cf3fcf2cfd7f7c899a25d5745d3fa4562c8dbabc35b6f52f91e2fd9bbfb48a8",
+  "config": "8428113af58d6a72c7571f2d3859ba651ef2956e708ff6f4556e7849da75a5f7",
+  "name": "Inverse | 2D Cahn-Hilliard (Wight & Zhao) | Default",
+  "script": "087c60b214f802b72b1cf54d95fb40a4dab0333e8e1125b33b1e85fbbfff2354"
+ },
+ "I_D_2D_Heat_b5796694": {
+  "clean": "1667384f035cf24f101b8c92b596740599f089fa512f0f763bb55e91b52db614",
+  "config": "3603448418343574acea11e932c6500db554d85d4a44c0d8e97f98366bee8717",
+  "name": "Inverse | 2D Heat | Default",
+  "script": "373e22827304335086c64192a62ece49c46412c83a54b2a0811fd0e561fba5ba"
+ },
+ "I_D_2D_Poisson_Disk_00d64708": {
+  "clean": "8322e3efb0083dc56ad27d8630a3b3a676117334fb2d80bff23111bbdec66c18",
+  "config": "e71d71431bb36feb39cdd3d916a3976575d599a89dacf9e2b7cc00cb6a77ebc1",
+  "name": "Inverse | 2D Poisson (Disk) | Default",
+  "script": "96545d44581c9bfd680eded127a8943e0ef606c795dbcd64dafd787e985d4b6c"
+ },
+ "I_D_2D_Poisson_L_Shape_608a113f": {
+  "clean": "f053e5671f47d9ff29024bc662a3a3c38248d06e4778dc5173fc49ad9de9eb71",
+  "config": "ed2066d15ec3ea2e9f1744596eeec5eb2eab4098d7e48785e9cb7c5c706b7da9",
+  "name": "Inverse | 2D Poisson (L-Shape) | Default",
+  "script": "7ae48152d03a4cf89a1a8dcc2f9170d591ac2d0598ba35afb330c2d169aa75ef"
+ },
+ "I_D_3D_Allen_Cahn_Wight_Zhao_2e1f1575": {
+  "clean": "cc989f9b338fb22a0527a13f23948258e52b865e8de14eee4456a5e8bbffd0b3",
+  "config": "b205927ebcbfeed39726ebf66c3c75babb4853d89cc187a425aca777259773ba",
+  "name": "Inverse | 3D Allen-Cahn (Wight & Zhao) | Default",
+  "script": "8e11d0d4e424ad6d61cf32608306e452ad63c129ce56ceb5ec0b82189adf47eb"
+ },
+ "I_D_3D_Heat_51d61f22": {
+  "clean": "3a61317d3b37757eccf6770d8ebc9caad4cb238b74a291aac87141a9cddde2a5",
+  "config": "563d15d44b09773421b8258cd7721946f9796aae4ffafcc1783e4f48e0da51fa",
+  "name": "Inverse | 3D Heat | Default",
+  "script": "5c71063472020b36add8d855cc1d10839d5477e2398c3f139a69d2c0c83770ba"
+ },
+ "I_D_3D_Poisson_Sphere_d13102bc": {
+  "clean": "f96981ea6c7d64ab54cd5e4860d2cb01ed3a818401914c55e89ba56355908513",
+  "config": "570556634c24ce174af83fe8619880c3335b4a40a6454987af8cb60454c36064",
+  "name": "Inverse | 3D Poisson (Sphere) | Default",
+  "script": "6170c5a73a1a043b39df842db68850d5f68a6fe38e643a537cf2da0719cb5297"
+ },
+ "I_D_Allen_Cahn_equation_3faa3788": {
+  "clean": "98a9518bdd5b37f66575d95510d2ba7b0b544c4c1b92bdf9b67f5060a9b3db0f",
+  "config": "de621e281a33ce0776d532a6940c99deb72e4bb6e3b1b72ed70c9e6dd9da2ddd",
+  "name": "Inverse | Allen-Cahn equation | Default",
+  "script": "037d4c5527e5550e6f0497dc628052aa1e4898aba27ca437562f97ef1d4b863b"
+ },
+ "I_D_Beltrami_flow_1a1f3b11": {
+  "clean": "a367d433c4f182a4d481257c881bd02d492b08ddba45853943d966651c825fba",
+  "config": "7c4b60343bd29cf5c27da477b0fc5a05578aca1f58582173e13f4ed3c1174f5c",
+  "name": "Inverse | Beltrami flow | Default",
+  "script": "3f11287d6d7e467138e41c8d87866ddef42a30c571dab5ccc944b52b702776c5"
+ },
+ "I_D_Diffusion_reaction_equation_b6b7f3bb": {
+  "clean": "ca1e7a54cc9e71154db331b6bcd1f3f8a4411351d4ecff7348a87e51475e50c4",
+  "config": "53aee040b23be875e1b2303310764293b37bce534f8ad80927349ef3bd57a2cb",
+  "name": "Inverse | Diffusion-reaction equation | Default",
+  "script": "5fdc5d91572a6175abdc4ffbc24f28afcc0e88d711add8b69b0d18213ab28a0b"
+ },
+ "I_D_Euler_beam_9c341e44": {
+  "clean": "a24fa8c24f177d8f667e7226d5674d43a581eead64ffeaabf630d7f0f4cac3d6",
+  "config": "c6a85373b50c48382cac03f53e64711cbb41b94847c7edbe805d8bcbd0005d2f",
+  "name": "Inverse | Euler beam | Default",
+  "script": "5dd4fe1ba1b7508d2277fa42265cf6804be1c595590c8e1958779aa079eececa"
+ },
+ "I_D_Heat_equation_565bdbc8": {
+  "clean": "eabf67ca38e18f17a34c532780c461a4e7f3547a5b0f916590192b683fd42496",
+  "config": "765c500e2e02a8af3b4a25cf9e9304f3f10cdf46542de54a5bf7f72128f26acf",
+  "name": "Inverse | Heat equation | Default",
+  "script": "241db27008318bb4067b16fdd189d633c7b4ad55ccd48a97d76f57cd5b5723d6"
+ },
+ "I_D_Helmholtz_2D_Dirichlet_4b8254af": {
+  "clean": "f0918ac4958c446a0f650fd2bfa73d60a0ba9db86c288417fb1e82fb5adabd96",
+  "config": "d96b2e9799cff5bcdcddca11d79892cc21957fadda1139bbf7e699169158bd13",
+  "name": "Inverse | Helmholtz 2D (Dirichlet) | Default",
+  "script": "fa9f9ee2e156c5e551fc2d0da55718b40d1772c86de1583028e20ff48ec5f7c3"
+ },
+ "I_D_Inverse_Brinkman_Forchheimer_model_4da9afca": {
+  "clean": "0178c8ebf5396f4329b29ef8432384a8d9033cb9c46d564b2da3c6f1ee8fd4ff",
+  "config": "86e4f9827256ccf63316712b2f617c72e568ce86fe72840876e5c82af04366a2",
+  "name": "Inverse | Inverse: Brinkman-Forchheimer model | Default",
+  "script": "dc264199239fb916effb1a36c7f3dd91870567c98b9ec71f926dcd628ade89cd"
+ },
+ "I_D_Inverse_Lorenz_system_17d042d9": {
+  "clean": "f672258f9acd8edb9feff45e3bcea00348d982741f90df40dbcd767d4f5fb850",
+  "config": "6004a90c72732483b88abb578fe20d9a4c274c5bd5de6e304a91fbaf84591d4e",
+  "name": "Inverse | Inverse: Lorenz system | Default",
+  "script": "6435516bee113b971aa2a73c9386669834af8af5a0af8289925b664799552642"
+ },
+ "I_D_Inverse_Lorenz_system_with_exogenous_input_50d985ea": {
+  "clean": "798a5452eb7c1be6c6d7066055a38c77775f3682be496006b37bfa1bebf69cb6",
+  "config": "738cbb0ae1f1c171cc2728531a9a587cbe351854d28f3ea06dc8c97cb9d7634e",
+  "name": "Inverse | Inverse: Lorenz system with exogenous input | Default",
+  "script": "99a4bf064d92521f3f1e800e962c715befb9b54983392eab344e7cbd22e9dc55"
+ },
+ "I_D_Inverse_Poisson_with_unknown_forcing_field_472040fa": {
+  "clean": "225dbfb0d8bb53945435b73301b0a70580cddbbeffcc4f27a078f861bec46390",
+  "config": "d1c9b7e28f4d444710ff6498641d66f94af63998db41a6045b73189fbe4e0271",
+  "name": "Inverse | Inverse: Poisson with unknown forcing field | Default",
+  "script": "36e8791467ee4c1a443eadfeab62834fa96ee94871c6bacfe238e7ec90fc0d45"
+ },
+ "I_D_Inverse_Poisson_with_unknown_forcing_field_batch_a9350e15": {
+  "clean": "e156ebf5492bb616ae47b3ef6600a2420796ec8615571fc9dfd7b4f92699ad9e",
+  "config": "cac24ddd97edbb0b68a7fadf9e6425ed1c1e15053f9527b9cd9c5bdcf1dbace9",
+  "name": "Inverse | Inverse: Poisson with unknown forcing field (batches) | Default",
+  "script": "8a0ff37ae520748c37e31986afbd2adb0c73773394610e2d92f5288486f26de1"
+ },
+ "I_D_Inverse_diffusion_equation_386bc6f8": {
+  "clean": "6dfc71baf2119af1784c7e4a024789e5961b4798d09db7a08b66c3f2d8bcbe41",
+  "config": "a75f6954b257538ef5baca80bcb5980ff46df05d9c67843a375c4dfd5260b646",
+  "name": "Inverse | Inverse: diffusion equation | Default",
+  "script": "f24ba761acf40aeb0e22651ad741a6edfa2c52a6e7f7e961774524316883aecf"
+ },
+ "I_D_Inverse_diffusion_reaction_system_7c10d55f": {
+  "clean": "c9c6d0a0d332918fb259f6b5d6a62a5cb4cf70e042eb949ffdf3928c6033b7ec",
+  "config": "94ca878652fa843d7e6e2175c5ae0f0dd49955b8614113a4e6d751433de89d88",
+  "name": "Inverse | Inverse: diffusion-reaction system | Default",
+  "script": "ba94bc73a1dd0a4332d3765ef9b4ca72d2e740f45e1b174876e4e231c5b0c7ff"
+ },
+ "I_D_Inverse_diffusion_reaction_with_space_dependent__fd63d08e": {
+  "clean": "32f1b6eb74707b0f0a95e3445bf15c5675fb5e172c6b20951503c6c66f57e39b",
+  "config": "a7d0399d30b86964ce0ed33bfcac227079d79ada9bc94b5d5f38347c8a497275",
+  "name": "Inverse | Inverse: diffusion-reaction with space-dependent rate | Default",
+  "script": "f2a84bd61ff32ffb574822241f83aa83aaffd87a2a1fcd3dad061200573195ff"
+ },
+ "I_D_Inverse_fractional_Poisson_equation_1D_6450bb82": {
+  "clean": "34e83fa347cc0ea097a8c8a1a9aadfdc0d8c2026f3d20047e6067d1d38ca1818",
+  "config": "8ef42cb354def8b34e643157ee4d43bd3be8609586867b85f269e6f50d640915",
+  "name": "Inverse | Inverse: fractional Poisson equation 1D | Default",
+  "script": "ba56a063bf4399bf9bb6d731823c46726818b45740f036dd398507f76fcacd8b"
+ },
+ "I_D_Inverse_fractional_Poisson_equation_2D_9e2e0ec3": {
+  "clean": "0d8df0f4bbc5faa4c39b8ded7e823d7d8177b1651ef33a4a6139e6932d0deb80",
+  "config": "6717217192aaaeb208cd877bd95e5db4fcbb5122e7975109b5118829943219fb",
+  "name": "Inverse | Inverse: fractional Poisson equation 2D | Default",
+  "script": "8cff2f197b7cf84c7246281272e79e73e6826ae11cd49e534b832a166e1932a0"
+ },
+ "I_D_Klein_Gordon_equation_aa205af2": {
+  "clean": "cd23fc4ef2fc9c2bfc384c962e76ce15712c26652015cd759132c804d8ea1010",
+  "config": "b7ae7d968f4608a040e026042d7f8a80c02b31c9ffdb0751bae1133db8588ad9",
+  "name": "Inverse | Klein-Gordon equation | Default",
+  "script": "ab34b4cf58560bcea7479ea325ab1c454d587b3621c43b6ede552c2ffcf2100e"
+ },
+ "I_D_Kovasznay_flow_f7c9b534": {
+  "clean": "040e8b648154269909160a6bc5606ed79a2232fee6ea24d131631b7ec2e8e54a",
+  "config": "5a7e87f27c2ce792c7efa99b38b6b10e64f510d9f443b5958a7b2ddb7c35111d",
+  "name": "Inverse | Kovasznay flow | Default",
+  "script": "9471bea23427714320567c3b298eb80ff6b14bcd6d1e1d89218def0c677ec861"
+ },
+ "I_D_Linear_elastostatic_plate_85641c20": {
+  "clean": "ccc62d29fd3e2fd598e3adab5848e5d2fc62b90785e130ee83212ad8ef505394",
+  "config": "9c9353de54008d822716aaa79ae128c0492be994a6d4a2f5cb3f51ac897c193b",
+  "name": "Inverse | Linear elastostatic plate | Default",
+  "script": "5c8db47f6f97ea6348b6500e3d909913f4dd768716a8320e2d3756bae8d42af7"
+ },
+ "I_D_Lotka_Volterra_equation_33969349": {
+  "clean": "ec4c7a7b22f4aa7a43fe2d7cb4bfe4497c5492756f101a5747825568a80f3950",
+  "config": "7ed9bfd219004232fb7757f6b3331dbb3073184dce02d51b0d7116d9acf88cf8",
+  "name": "Inverse | Lotka-Volterra equation | Default",
+  "script": "666c23dae4050bdc67463514bdbb67bc4222b1407139835c64cce4e38721492d"
+ },
+ "I_D_ODE_system_fdcba946": {
+  "clean": "59b7293f4f3df7f00d2bc1287260289ca232cbdcf8404a76ef6bf75067e11e27",
+  "config": "8f9d519deb5a1d04bb8085ec5df97231abb2ecf7edafa2fb4e385f8ac779ec69",
+  "name": "Inverse | ODE system | Default",
+  "script": "f9cc29350003f0ec9f97cffea115662a1f2827293194badcb7894c91d42097ca"
+ },
+ "I_D_Poisson_over_an_L_shaped_domain_189db141": {
+  "clean": "4212910e273b94366335cf37ffc506395e02a6dbd3f2dc4164bc28022b4e72a4",
+  "config": "cd1cf6f3095ecc0fc0d9a079c5dca1d837518bcf777dc258ef399293669c8f4a",
+  "name": "Inverse | Poisson over an L-shaped domain | Default",
+  "script": "f815e9c3db633fcce150d0e14c2f978c79b2835df81425d5a1ab41cc4c3f956c"
+ },
+ "I_D_Schr_dinger_equation_359dc6fe": {
+  "clean": "0f3956bda611f5d4d2eb7249b65a3e56fee6597081404aff6518970cdbb522a2",
+  "config": "3d3f89992bda07b564d7bea042c05e74ebdf2cbd42fc6f435a0e918e17591c6f",
+  "name": "Inverse | Schrödinger equation | Default",
+  "script": "84272fd3a0fb0ee6d96b6c2d69b9561b6845f5e0dbc4c94117bbc2ccdcfa43d6"
+ },
+ "I_D_Second_order_ODE_8a66c8a1": {
+  "clean": "8fe24604ded0ea4a4f8a50c6c7e7bdc4cb9435b7bb7452bbbbb86127ce232bf6",
+  "config": "492630bc3bdb521536012c11607ea73819d0088e900eb58067d47ce720fadc77",
+  "name": "Inverse | Second-order ODE | Default",
+  "script": "cad479bb925a473cad68abefbefbad5664ea6e17d9904dab3e12afd1a7e64ee4"
+ },
+ "I_D_Wave_propagation_space_time_multi_scale_Fourier__553b8e8b": {
+  "clean": "63ba4c2937d94d78e37c3a1aae081d65d7c7c11fa3e9df37508d88fafbbf1db9",
+  "config": "75f04689b282746aae855dd71dc2adcd940c115e393acd6519e14c443781556e",
+  "name": "Inverse | Wave propagation – space-time multi-scale Fourier features | Default",
+  "script": "d9db136c9f8060f5332fab7d9a9867782a4dd51ab3db399088df09a3edbf5aa1"
+ },
+ "I_T_1D_Burgers_e490d124": {
+  "clean": "e76512f03a44dba147e0a0923aa91d17a38ae723c6b7057b339cbbc5a7d20d5c",
+  "config": "a1158328e6553bb5bc9dd2ae72cfe1a51af05d53d2c0a8f633290be7cb917feb",
+  "name": "Inverse | 1D Burgers | Tuned",
+  "script": "0a44da85751cf3a1599ecf411fa49f7e6d02f0794be1d337a61b227c1a158fd9"
+ },
+ "I_T_2D_Allen_Cahn_Mattey_Ghosh_820b0f38": {
+  "clean": "205d58488fcfe2371badc3561b82929d7b8f3c9d2525969c7d9fd9192dd3d65c",
+  "config": "ff87bc2e20e06f160b51a50a14689af229947ec86c39005c18335eb4cbbbeac4",
+  "name": "Inverse | 2D Allen-Cahn (Mattey & Ghosh) | Tuned",
+  "script": "e61bbc9ee74c8d49cb46486b7f25ff87d8b194608af45b49d8a95f1bfc3dd620"
+ },
+ "I_T_2D_Allen_Cahn_Wight_Zhao_b1760f62": {
+  "clean": "e66ecd616ff46c10c4d2864d1b6964522ce04deaac14e7c9ddac89a7697c72b4",
+  "config": "30803bbda201e4318ddc4e894fabb213764aae2c09f4458c214639724a5dab4e",
+  "name": "Inverse | 2D Allen-Cahn (Wight & Zhao) | Tuned",
+  "script": "6d4927c325469622d9789df97b34c9db6cb2f1c704f0de96545452569f62ba81"
+ },
+ "I_T_2D_Burgers_Mathias_4190559f": {
+  "clean": "181b9fca637cfba981b1c8faa8feb62f01e168edbd28fe4b5401fdeeac32c22c",
+  "config": "65dbc4ba649f0d81d50ff5b7f2f986c933c1c79835271a5301cf60141dd567ee",
+  "name": "Inverse | 2D Burgers (Mathias) | Tuned",
+  "script": "0737b3870a2df3cfefa02f10b625aeab614c4cd2d62d9ab482c7d4d107c31c20"
+ },
+ "I_T_2D_Cahn_Hilliard_Mattey_Ghosh_1cdbe746": {
+  "clean": "50d3bf53c57d724189b4c31677b10be8335e8f1defffbcd0b4fe918fc2bc03da",
+  "config": "14214ac815afb157a257f47954840edaa454655536419adf9901f4f1b69f188b",
+  "name": "Inverse | 2D Cahn-Hilliard (Mattey & Ghosh) | Tuned",
+  "script": "196b5e04e96e061ac8bdb693c0ce5d6c6235db232e14796e19f5749b42c937c2"
+ },
+ "I_T_2D_Heat_43ea0666": {
+  "clean": "c150b5ae92d3bf6411257d7d26940707f9c032d6fa251b40567337bcb511d5db",
+  "config": "c1eb9b9c54f30252ec737f417624be98cee98578e18d05a9d3a97b5353863090",
+  "name": "Inverse | 2D Heat | Tuned",
+  "script": "934fe694e5e41b890f3b6d9a89c78f28be3c24323dee09594f5002d71d70379c"
+ },
+ "I_T_3D_Heat_a6fb74fe": {
+  "clean": "3fc7bd9c21384810a6b5cab51176193286d6f71debf82d3a5d14597260c3c695",
+  "config": "1515512cf6cdcd300f4af1520749e3a99a991162910622f946cb848ecf80c114",
+  "name": "Inverse | 3D Heat | Tuned",
+  "script": "3fab3446f8d7722dd37da2da2b17933733118d115dec75f2abf36a8357da39a2"
+ },
+ "I_T_Beltrami_flow_624130b3": {
+  "clean": "8b325b143e2e6bea8ff6e7383a9bd283e467d1675aec3347304df50eeaa49f58",
+  "config": "ba0be01d968cee8f50312f277fde23135b307426279dfd0936a24bac2329fca4",
+  "name": "Inverse | Beltrami flow | Tuned",
+  "script": "3b0719c0db673782a0582b5966d6a1ca0fcb83d6d1f3fe1e4e18a0acf5f8c91f"
+ },
+ "I_T_Diffusion_reaction_equation_83dda366": {
+  "clean": "a39ec3ec13491443a3773682eccc7886a28355859e01520f00fa4c675f9109e7",
+  "config": "d0746866963c185c1530917b9c115dd84a6909c682330e88a34944db30dded97",
+  "name": "Inverse | Diffusion-reaction equation | Tuned",
+  "script": "5490deb85a1ac9a0ed5367ed1344cbed41405905e35cf3158390873aaa8a43c8"
+ },
+ "I_T_Euler_beam_d6df25b5": {
+  "clean": "f6813ec27700509b5256f8800433389e51d414ba76362119867bccee0f74379c",
+  "config": "7a68f2464d67bd18ce9f9b6c81e7440e9273998f2f41d964d3888bf8e36aec75",
+  "name": "Inverse | Euler beam | Tuned",
+  "script": "9f83c40460d07247b250b77338ab8c8caf20a24746a54bbd1f6d01fd75b099f9"
+ },
+ "I_T_Heat_equation_29f01d41": {
+  "clean": "f716438c6049e514a0f8469f4f0294e58d945b0d54225ce55d32fc32e11f569d",
+  "config": "967e41933da4aa2145a29593126e52dba542c431dd876ba93dbeedaa573914dc",
+  "name": "Inverse | Heat equation | Tuned",
+  "script": "7fe881a1636ff2f69fb1fee136268e3fcbe55f4d3566e3d74d8188ae706c91fb"
+ },
+ "I_T_Helmholtz_2D_Dirichlet_184270ed": {
+  "clean": "d58e342c1508bc2b981fb044af214ab92d296ab01fbc193b254087d4b827b0e3",
+  "config": "61cf21ad88d26c14faf8322b0460b7104c278c0cc9067529180cce927d823084",
+  "name": "Inverse | Helmholtz 2D (Dirichlet) | Tuned",
+  "script": "a7075a2264452f731710fd0f4fac5787d7f63273332a289542117b72c9598f19"
+ },
+ "I_T_Inverse_Brinkman_Forchheimer_model_869cb1ef": {
+  "clean": "a766780cb6bf7c1f0e4b2e009c6101f57a3df876bccba570a47097de5d94fbde",
+  "config": "c1c1125b612f56a7e51456c55676eaf54441a75babd72fb19fbbb6659ebc8698",
+  "name": "Inverse | Inverse: Brinkman-Forchheimer model | Tuned",
+  "script": "351c6257e5c020b9a3c337d870a15d9a3a6c9d4d234b8b7372173e55836338ad"
+ },
+ "I_T_Inverse_Poisson_with_unknown_forcing_field_batch_c1b12e4c": {
+  "clean": "2e864b4fcbeccb6accf373f0b5d700a5d5a8cadf6951a2a106ce02b2171d2f66",
+  "config": "ccc98d324dc1daf534b81a378e6611c3131539812210d750db90b728d9fa8ee5",
+  "name": "Inverse | Inverse: Poisson with unknown forcing field (batches) | Tuned",
+  "script": "3501b5feffe712ce0b27fc576afd957c6da88e80c389383100f9af87d80f8953"
+ },
+ "I_T_Inverse_Poisson_with_unknown_forcing_field_d74a3f81": {
+  "clean": "0e1994a8e5ebca65695edd9927c0c5259826230627e2acb0ec4f5ab92cac3f62",
+  "config": "e00ee3e8c0c4899746403709425eb0febfde930af603a9c3063355312b172e45",
+  "name": "Inverse | Inverse: Poisson with unknown forcing field | Tuned",
+  "script": "fbebbb231ac7186af15b8bfe2d14e30030797cf7caef89383508f1eeb5ac8d22"
+ },
+ "I_T_Inverse_diffusion_equation_b6bf19f2": {
+  "clean": "bd2bce144749eda479ecce71b1b2cc5467a34cd42b01081212c0c871762be234",
+  "config": "9c3d64227e0fcfd60e255f8f691c364e70a6834ef44df699721f74b30416a87f",
+  "name": "Inverse | Inverse: diffusion equation | Tuned",
+  "script": "5deab22684b3671d9b12cd795da455b9c0a2e530d9236686296ba6f11e1cfead"
+ },
+ "I_T_Inverse_diffusion_reaction_with_space_dependent__ef6ff020": {
+  "clean": "da08b4fbd9a73d5e567688007ea9e67973971581bee5b6197c04e3d69186ec6a",
+  "config": "5f6da8329c81c8e660f63ce5c05f5cb454c996e633e30e5de20c6e83bb0643d2",
+  "name": "Inverse | Inverse: diffusion-reaction with space-dependent rate | Tuned",
+  "script": "23c16f926460852e2d9045c478fa2f14b90ae00e8cff4fb1e3af750f9991dc24"
+ },
+ "I_T_Klein_Gordon_equation_ac966845": {
+  "clean": "b1bf426575369c7466d109c3dc5b115dfdc604f545c074e312bd4edeaa6d3717",
+  "config": "d8447b46ef70df63d0bdc53b76d4979d4e11082d37dfc948683cba5ad42e8ad1",
+  "name": "Inverse | Klein-Gordon equation | Tuned",
+  "script": "0b81e3367f9c682bd80ddca29de89f84f382c79da1fc8f44c7afa8be6e1b20b3"
+ },
+ "I_T_Kovasznay_flow_7a90a1b1": {
+  "clean": "aa5b8cd843337399ba0a04d01455dbc043c477b6380573c72fa13a99f16c4ddb",
+  "config": "06050985be6d54a6e4557b9d2231d08609d31ff41480e367faa532b4f3c80bfa",
+  "name": "Inverse | Kovasznay flow | Tuned",
+  "script": "d5b0cf6aca9a0d6ab0224ff181a30c70bbaabb1d49b3266007f475379f85cd98"
+ },
+ "I_T_ODE_system_d3a9f410": {
+  "clean": "44b4474a889788e7d35ecfff3979a501556c722b9114bcfa6be39edf2b20ea09",
+  "config": "58e4d1b3fec499bf259200fd013a35fccf336e310ed8b70de3f4dba8b523785c",
+  "name": "Inverse | ODE system | Tuned",
+  "script": "68b90da72047597f4aa7eb0d48d9bd3558ca36bd29bf600eab8349b68048d748"
+ },
+ "I_T_Schr_dinger_equation_dc2d1b25": {
+  "clean": "0b3d5079935b4b075407b083590044bb5fe95502faf1179f8a98999ebc652889",
+  "config": "5141e0c9262323890c95dc5b1bc789905fc001676a552e9915607346672c98e7",
+  "name": "Inverse | Schrödinger equation | Tuned",
+  "script": "a95b074960b5102dd91e1d5102dfb55199c2fe366b66cd56e555936eabb3071a"
+ },
+ "I_T_Second_order_ODE_08793f53": {
+  "clean": "cf16d22629397d310b9c666776908094195b58ea52d4abc7cad29d3fc8823603",
+  "config": "7d2e4a315c214bc40690a04e95aa599bf29c828b141e1769e61d7e470af05fa7",
+  "name": "Inverse | Second-order ODE | Tuned",
+  "script": "5d2b42ee53ae1c4201b107f4266cf8cadd05c66809a82f80ffbf4781efcbfcd7"
+ },
+ "I_T_Wave_propagation_space_time_multi_scale_Fourier__19584f03": {
+  "clean": "2f16b2d0a598c98a5570829d85f5370ad038737ffc5e709fcf801f129e525adb",
+  "config": "d17a8f4f96c41e32710603f6f89d4901c90794734e29566d6b08e69ff82b9fb2",
+  "name": "Inverse | Wave propagation – space-time multi-scale Fourier features | Tuned",
+  "script": "a50ab461f56c1b600d14022a747395021d77efe8f1c95b1ae89091df743c065b"
+ }
+}
