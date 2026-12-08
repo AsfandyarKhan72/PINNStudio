@@ -2917,6 +2917,23 @@ class MainWindow(QMainWindow):
             "examples -- see benchmarks/training_methods.md.")
         self.periodic_inputs_cb.toggled.connect(lambda _on: self._update_exact_notes())
         self.custom_bc_main_layout.addWidget(self.periodic_inputs_cb)
+        # Harmonics k for the periodic inputs (1.7): empty = k = 1 only, as before
+        _hk_row = QHBoxLayout()
+        _hk_row.setContentsMargins(22, 0, 0, 0)
+        self.periodic_harmonics_label = QLabel("Harmonics k:")
+        self.periodic_harmonics_edit = QLineEdit()
+        self.periodic_harmonics_edit.setPlaceholderText("1  (e.g. 1,2,4,8)")
+        self.periodic_harmonics_edit.setToolTip(
+            "Harmonics of the periodic inputs: cos(2πk x/L), sin(2πk x/L) for each k in the list, on\n"
+            "every periodic axis. Empty = k = 1 only (one cos/sin pair per axis). More harmonics help\n"
+            "the network represent fine periodic structure (several wavelengths in the domain, sharp\n"
+            "interfaces) and keep the solution exactly periodic. The first layer grows with the list.")
+        for _w in (self.periodic_harmonics_label, self.periodic_harmonics_edit):
+            _hk_row.addWidget(_w)
+        _hk_row.addStretch(1)
+        self.custom_bc_main_layout.addLayout(_hk_row)
+        self.periodic_inputs_cb.toggled.connect(self._update_periodic_harmonics_enabled)
+        self._update_periodic_harmonics_enabled(self.periodic_inputs_cb.isChecked())
 
         self.custom_bc_list_widget = QWidget()
         self.custom_bc_list_layout = QVBoxLayout(self.custom_bc_list_widget)
@@ -5898,6 +5915,12 @@ class MainWindow(QMainWindow):
             except RuntimeError:          # a widget already rebuilt away
                 pass
 
+    def _update_periodic_harmonics_enabled(self, on):
+        """The harmonics box is used only with Exact periodicity on."""
+        for _w in (getattr(self, "periodic_harmonics_label", None), getattr(self, "periodic_harmonics_edit", None)):
+            if _w is not None:
+                _w.setEnabled(bool(on))
+
     def _update_exact_notes(self):
         """Network page: say when the Boundary/Initial Conditions pages' exact
         constraints build the input / output transform."""
@@ -5942,6 +5965,7 @@ class MainWindow(QMainWindow):
         for i, cb in enumerate(self.ic_hard):
             cb.setChecked(bool(hard[i]) if i < len(hard) else False)
         self.periodic_inputs_cb.setChecked(bool(t.get('periodic_inputs', False)))
+        self.periodic_harmonics_edit.setText(str(t.get('periodic_input_harmonics', "") or ""))
         # causal training and the network type: off / a plain FNN unless the
         # template asks for them, so neither carries over to the next one
         self.causal_cb.setChecked(bool(t.get('causal', False)))
@@ -9808,6 +9832,7 @@ class MainWindow(QMainWindow):
             ic_active=",".join([str(self.ic_active[i].isChecked()) for i in range(n_out)]),
             ic_hard=",".join([str(i < len(self.ic_hard) and self.ic_hard[i].isChecked()) for i in range(n_out)]),
             periodic_inputs=self.periodic_inputs_cb.isChecked(),
+            periodic_input_harmonics=self.periodic_harmonics_edit.text().strip(),
             forward_ic_from_file=any(
                 i < len(self.ic_from_file) and self.ic_from_file[i] is not None
                 and self.ic_from_file[i].isChecked()
@@ -10644,6 +10669,7 @@ class MainWindow(QMainWindow):
             if i < len(self.ic_hard) and ic_hard[i]:
                 self.ic_hard[i].setChecked(True)
         self.periodic_inputs_cb.setChecked(bool(getattr(config, 'periodic_inputs', False)))
+        self.periodic_harmonics_edit.setText(str(getattr(config, 'periodic_input_harmonics', "") or ""))
 
         # IC-from-file (any dimension; the builder only supports one output at a time)
         if config.forward_ic_from_file and hasattr(self, "ic_from_file"):

@@ -238,6 +238,12 @@ class PINNConfig:
     # domain's length on that axis), so the solution is periodic by
     # construction. Built into the input transform by the generators.
     periodic_inputs: bool = False
+    # Harmonics for Exact periodicity (added in 1.7): "" (the default) keeps
+    # the single pair cos(2 pi x / L), sin(2 pi x / L); a list such as
+    # "1,2,4,8" gives cos/sin(2 pi k x / L) for each k on every periodic axis,
+    # so fine periodic structure (phase-field microstructures, waves) does
+    # not have to be built from the slowest mode alone. Needs periodic_inputs.
+    periodic_input_harmonics: str = ""
     loss_weights_multi: str = ""
     # > 0 -> before training, each loss weight becomes
     # c / (that term's initial loss), as in DeepXDE's wave example
@@ -1041,6 +1047,14 @@ class PINNConfig:
             if self.input_transform_enabled:
                 errors.append("Exact periodicity can't be combined with the Network page's input transform -- "
                               "turn the input transform off, or write the cos/sin features into its formula yourself.")
+        _hk_text = (getattr(self, "periodic_input_harmonics", "") or "").strip()
+        if _hk_text:
+            _hk, _hk_err = parse_periodic_harmonics(_hk_text)
+            if _hk_err:
+                errors.append(f"Exact periodicity harmonics: {_hk_err}")
+            elif not self.periodic_inputs:
+                errors.append("Exact periodicity harmonics need 'Exact periodicity' on (Boundary Conditions page) -- "
+                              "tick it, or clear the harmonics.")
         if self.point_weights not in ("None", "RBA", "SA-PINN"):
             errors.append(f"Per-point weights: unknown method {self.point_weights!r} (None, RBA or SA-PINN).")
         elif self.point_weights == "RBA":
@@ -1705,6 +1719,30 @@ def _outputs_not_periodic(config):
             except (TypeError, ValueError):
                 pass
     return [(o, a) for a in axes for o in range(n) if (o, a) not in have]
+
+
+def parse_periodic_harmonics(text):
+    """The harmonics k of 'Exact periodicity' from text such as "1,2,4,8"
+    (commas or spaces) -> (list of ints, error message or ""). Empty text
+    gives [1], the single cos/sin pair of 1.6."""
+    text = (text or "").replace(";", ",").replace(" ", ",")
+    parts = [p for p in text.split(",") if p.strip()]
+    if not parts:
+        return [1], ""
+    ks = []
+    for p in parts:
+        try:
+            v = float(p)
+        except ValueError:
+            return [], f"{p.strip()!r} is not a number -- write whole numbers such as 1,2,4,8."
+        if v != int(v) or v < 1:
+            return [], f"{p.strip()} is not a positive whole number -- write whole numbers such as 1,2,4,8."
+        if int(v) in ks:
+            return [], f"{int(v)} appears twice."
+        ks.append(int(v))
+    if len(ks) > 64:
+        return [], "at most 64 harmonics."
+    return ks, ""
 
 
 def _periodic_axes(config):

@@ -29,6 +29,22 @@ def _normalize(text):
     return text
 
 
+# Settings added after v1.6.0, with the default that gives the v1.6.0 behaviour.
+# A settings file gains these keys; at their default they are left out of the
+# comparison (any other value is a change and is reported).
+NEW_FIELDS = {
+    "periodic_input_harmonics": "",      # 1.7, item 1
+}
+
+
+def _settings_text(cfg):
+    d = dataclasses.asdict(cfg)
+    for k, default in NEW_FIELDS.items():
+        if k in d and d[k] == default:
+            del d[k]
+    return json.dumps(d, indent=1, sort_keys=True, default=str)
+
+
 def _slug(category, key, mode):
     h = hashlib.sha1(f"{category}|{key}|{mode}".encode()).hexdigest()[:8]
     base = re.sub(r"[^A-Za-z0-9]+", "_", key).strip("_")[:48]
@@ -70,7 +86,7 @@ def generate():
                 cfg = w._build_config()
                 slug = _slug(category, e.key, mode)
                 out[slug] = {"name": f"{category} | {e.key} | {mode}",
-                             "config": _normalize(json.dumps(dataclasses.asdict(cfg), indent=1, sort_keys=True, default=str)),
+                             "config": _normalize(_settings_text(cfg)),
                              "script": _normalize(generate_script(cfg)),
                              "clean": _normalize(generate_clean_script(cfg))}
     w.close()

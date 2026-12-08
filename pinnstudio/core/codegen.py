@@ -4929,8 +4929,10 @@ def _exact_constraints(config):
       output i = IC_i(x) + tau * (network output i), tau = (t - t_min) /
       (t_max - t_min) -- exact at t = t_min (outputs without an exact IC keep
       their own scale/shift);
-      inputs = cos(2 pi x / L), sin(2 pi x / L) for each periodic axis
-      (L = that axis' domain length), the other coordinates as they are, t."""
+      inputs = cos(2 pi k x / L), sin(2 pi k x / L) for each periodic axis
+      and each harmonic k (config.periodic_input_harmonics; k = 1 alone by
+      default) (L = that axis' domain length), the other coordinates as they
+      are, t."""
     import dataclasses as _dc
     from pinnstudio.core.config import _periodic_axes
     names = [n.strip() for n in (config.output_names or "u").split(",") if n.strip()]
@@ -4976,13 +4978,17 @@ def _exact_constraints(config):
         coords = ["x"] + (["y"] if config.problem_dim in ("2D", "3D") else []) + (["z"] if config.problem_dim == "3D" else [])
         bounds = {"x": (config.x_min, config.x_max), "y": (getattr(config, "y_min", 0.0), getattr(config, "y_max", 1.0)),
                   "z": (getattr(config, "z_min", 0.0), getattr(config, "z_max", 1.0))}
+        from pinnstudio.core.config import parse_periodic_harmonics
+        harmonics, _hk_err = parse_periodic_harmonics(getattr(config, "periodic_input_harmonics", "") or "")
+        harmonics = harmonics or [1]          # a bad entry is refused by validate(); never reaches a script
         feats = []
         for c in coords:
             if c in axes:
                 L = float(bounds[c][1]) - float(bounds[c][0])
-                k = 2.0 / L
-                arg = f"pi*{c}" if k == 1.0 else f"{_num_lit(k)}*pi*{c}"
-                feats += [f"cos({arg})", f"sin({arg})"]
+                for h in harmonics:
+                    k = 2.0 * h / L
+                    arg = f"pi*{c}" if k == 1.0 else f"{_num_lit(k)}*pi*{c}"
+                    feats += [f"cos({arg})", f"sin({arg})"]
             else:
                 feats.append(c)
         if not config.steady_state:
