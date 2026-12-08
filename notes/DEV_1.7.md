@@ -86,3 +86,41 @@ used for every Fe–Cr result). This makes it a normal PINNStudio option.
 - Math/methods page: input transform formula with harmonics.
 - CHANGELOG 1.7: "New: harmonics for Exact periodicity (Boundary Conditions page)."
 - Optionally cite the Fe–Cr paper as the use case once it is public.
+
+## Item 2 -- start from saved weights (`init_weights_path`)
+
+**Why.** To continue a run, or start a related problem (the next time window, a changed
+parameter, forward → inverse) from a trained network instead of random weights. 1.6 has
+this only inside IC pre-training (restore) and Time-Adaptive transfer learning. The Fe–Cr
+time-marching used it (local `pinnstudio_ext.py`) to carry the network between windows.
+
+**What changed.**
+- `core/config.py`: field `init_weights_path: str = ""` (empty = random start, as 1.6).
+  `validate()`: the file must exist; not with Time-Adaptive training (each step builds
+  its own network); not together with IC pre-training (both set the starting network).
+- `core/codegen.py`: `_init_weights_code()` -- right after `model = dde.Model(data, net)`
+  in the live script and in the exported (clean) script; loads a DeepXDE/PINNStudio
+  checkpoint (`model_state_dict`) or a bare state_dict onto the network's device; a
+  network that does not fit stops with "... does not fit this network (layers, inputs,
+  outputs or network type differ)" and the PyTorch detail; prints "Starting from saved
+  weights: <file>". Empty path -> no code at all (scripts unchanged).
+- `ui/main_window.py`: "Start from weights:" field + Browse on the Training page (under
+  IC pre-training), tooltip; read/applied with the config; cleared when another example
+  is loaded (a saved network never carries over).
+- In an inverse problem only the network is loaded; the unknown parameters start from
+  their initial values (said in the tooltip).
+
+**Tests.** `tests/test_init_weights.py` (5 tests, ~36 s with the slow one):
+default/old projects; no load code when empty, load code after the model is built and
+before training in both scripts (both compile); validation messages; GUI field, save,
+open, a 1.6 file without the key, no carry-over; slow: a real CPU run of 1D Heat (200
+Adam steps) saves `model-200.pt`, a second run started from it begins at the first
+run's final loss (74.6 → 1.77 in run 1; run 2 starts at 1.77) and a wider network stops
+with the "does not fit" message. Golden check: 0 differences.
+
+**Not done.** Parameter Sweep over the weights file; Time-Adaptive and the sweep's
+per-value networks are left alone (validation refuses Time-Adaptive).
+
+**Website / docs on merge.** User guide → Training page: "Start from weights" (what file,
+when to use it, must match the network, not with Time-Adaptive / IC pre-training, inverse
+parameters not loaded); a short "continue a run" how-to. CHANGELOG 1.7 line.

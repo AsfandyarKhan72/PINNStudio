@@ -3343,6 +3343,26 @@ class MainWindow(QMainWindow):
         self.ic_pretrain_widget.setVisible(False)
         train_layout.addWidget(self.ic_pretrain_widget)
 
+        # Start from saved weights (1.7): empty = random start, as before
+        _iw_row = QHBoxLayout()
+        self.init_weights_label = QLabel("Start from weights:")
+        self.init_weights_path = QLineEdit()
+        self.init_weights_path.setPlaceholderText("random start  (or a saved model .pt)")
+        self.init_weights_path.setFixedHeight(26)
+        self.init_weights_path.setToolTip(
+            "Start training from a saved network instead of random weights: a model file (.pt) saved by\n"
+            "PINNStudio or DeepXDE -- to continue a run, or to start a related problem (the next time\n"
+            "window, a changed parameter) from a trained network. The network (layers, inputs, outputs,\n"
+            "network type) must match the file. Empty = random start. Not with Time-Adaptive training\n"
+            "or IC pre-training. In an inverse problem only the network is loaded; the unknown\n"
+            "parameters start from their initial values.")
+        _iw_browse = QPushButton("Browse")
+        _iw_browse.setFixedHeight(26); _iw_browse.setFixedWidth(65)
+        _iw_browse.clicked.connect(self._browse_init_weights)
+        for _w in (self.init_weights_label, self.init_weights_path, _iw_browse):
+            _iw_row.addWidget(_w)
+        train_layout.addLayout(_iw_row)
+
         # ── Optimizer Scheduler ───────────────────────────────
         div_sched = QLabel("── Training Phases ──")
         self._register_section_divider(div_sched)
@@ -5915,6 +5935,11 @@ class MainWindow(QMainWindow):
             except RuntimeError:          # a widget already rebuilt away
                 pass
 
+    def _browse_init_weights(self):
+        path = QFileDialog.getOpenFileName(None, "Select a saved model to start from", "", "Model (*.pt)")[0]
+        if path:
+            self.init_weights_path.setText(path)
+
     def _update_periodic_harmonics_enabled(self, on):
         """The harmonics box is used only with Exact periodicity on."""
         for _w in (getattr(self, "periodic_harmonics_label", None), getattr(self, "periodic_harmonics_edit", None)):
@@ -7068,6 +7093,8 @@ class MainWindow(QMainWindow):
             self.quick_examples_combo.blockSignals(False)
             return
         self._shown_example = text
+        if hasattr(self, "init_weights_path"):
+            self.init_weights_path.setText("")   # a saved network never carries over to another example
         self._inv_stash = {}           # a newly picked example starts from its own Inverse setup
         self._inv_rows_template = None
         if text in _dx_examples.BY_NAME or text in _ps_examples.BY_NAME:
@@ -9996,6 +10023,7 @@ class MainWindow(QMainWindow):
             ic_pretrain_loss=self.ic_pretrain_loss_combo.currentText(),
             ic_pretrain_restore=self.ic_pretrain_mode_restore.isChecked(),
             ic_pretrain_restore_path=self.ic_pretrain_restore_path.text().strip(),
+            init_weights_path=self.init_weights_path.text().strip(),
             weight_decay=self._optimizer_settings.get("weight_decay", 0.0),
             cb_early_stopping=self.cb_early_stopping_cb.isChecked(),
             cb_early_stopping_min_delta=self.cb_es_min_delta.value(),
@@ -10969,6 +10997,7 @@ class MainWindow(QMainWindow):
         self.ic_pretrain_mode_restore.setChecked(bool(config.ic_pretrain_restore))
         self.ic_pretrain_mode_train.setChecked(not config.ic_pretrain_restore)
         self.ic_pretrain_restore_path.setText(config.ic_pretrain_restore_path)
+        self.init_weights_path.setText(str(getattr(config, 'init_weights_path', "") or ""))
         self._update_ic_pretrain_visibility()
 
         # Optimizer scheduler + weights. Phase rows (optimizer/iterations/lr

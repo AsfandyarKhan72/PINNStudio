@@ -34,6 +34,7 @@ def _normalize(text):
 # comparison (any other value is a change and is reported).
 NEW_FIELDS = {
     "periodic_input_harmonics": "",      # 1.7, item 1
+    "init_weights_path": "",             # 1.7, item 2
 }
 
 

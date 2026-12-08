@@ -389,6 +389,13 @@ class PINNConfig:
     ic_pretrain_loss: str = "MSE"
     ic_pretrain_restore: bool = False
     ic_pretrain_restore_path: str = ""
+    # Start from saved weights (added in 1.7): a .pt file saved by PINNStudio
+    # or DeepXDE (a model checkpoint, or a bare state_dict) loaded into the
+    # network right after the model is built, before training -- to continue
+    # a run, or to start a related problem (the next time window, a changed
+    # parameter) from a trained network. "" (the default) = random start, as
+    # before. The network (layers, inputs, outputs, type) must match the file.
+    init_weights_path: str = ""
     optimizer_scheduler: bool = False
     scheduler_phases: str = ""
     scheduler_same_weights: bool = True
@@ -1009,6 +1016,18 @@ class PINNConfig:
             elif not _os_icr.path.isfile(_rp):
                 errors.append(f"IC pre-training: the saved pre-training model {_rp!r} does not exist -- check the "
                               f"path, or choose to pre-train.")
+        _iwp = (getattr(self, "init_weights_path", "") or "").strip()
+        if _iwp:
+            import os as _os_iw
+            if not _os_iw.path.isfile(_iwp):
+                errors.append(f"Start from saved weights: the file {_iwp!r} does not exist -- check the path, or "
+                              f"clear the field to start from random weights.")
+            if self.time_adaptive and not self.steady_state:
+                errors.append("Start from saved weights is not used with Time-Adaptive training (each step builds "
+                              "its own network) -- use its transfer learning, or clear the field.")
+            if self.ic_pretrain:
+                errors.append("Start from saved weights and IC pre-training both set the starting network -- "
+                              "use one of them.")
         if any(_hard):
             _ics = (self.ic_expressions or "").split("|")
             if self.steady_state or self.problem_dim == "ODE":

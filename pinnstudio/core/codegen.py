@@ -4921,6 +4921,27 @@ def _num_lit(v):
     return repr(int(v)) if v == int(v) and abs(v) < 1e15 else repr(v)
 
 
+
+def _init_weights_code(config, indent, net_var="net"):
+    """1.7: load config.init_weights_path into the network before training
+    ("" -> no code at all, so scripts without it are unchanged). A DeepXDE /
+    PINNStudio checkpoint ({"model_state_dict": ...}) or a bare state_dict."""
+    path = (getattr(config, "init_weights_path", "") or "").strip()
+    if not path:
+        return ""
+    i = indent
+    return (f"{i}# Start from saved weights (Training page)\n"
+            f"{i}_iw_path = {path!r}\n"
+            f"{i}_iw = torch.load(_iw_path, map_location=next({net_var}.parameters()).device, weights_only=False)\n"
+            f"{i}if isinstance(_iw, dict) and 'model_state_dict' in _iw:\n"
+            f"{i}    _iw = _iw['model_state_dict']\n"
+            f"{i}try:\n"
+            f"{i}    {net_var}.load_state_dict(_iw)\n"
+            f"{i}except RuntimeError as _iw_err:\n"
+            f"{i}    raise SystemExit('Start from saved weights: ' + _iw_path + ' does not fit this network (layers, '\n"
+            f"{i}                     'inputs, outputs or network type differ):\\n' + str(_iw_err))\n"
+            f"{i}print('Starting from saved weights: ' + _iw_path)\n")
+
 def _exact_constraints(config):
     """Exact initial conditions (config.ic_hard) and exact periodicity
     (config.periodic_inputs), turned into the output / input transform
@@ -7134,7 +7155,7 @@ for _pval in _param_values:
 
     net = _apply_net_transforms(_make_net(_layers, "{config.activation}", "{config.kernel_initializer}", {config.weight_decay}))
     model = dde.Model(data, net)
-{_init_loss_weights_code(config, "    ", "model", "_multi_weights", "_lr", "_inv_vars if _problem_type == 'Inverse' else None")}
+{_init_weights_code(config, "    ")}{_init_loss_weights_code(config, "    ", "model", "_multi_weights", "_lr", "_inv_vars if _problem_type == 'Inverse' else None")}
 
     model.compile(
         "{config.optimizer}", lr=_lr, loss="{config.loss_type}",
@@ -12389,6 +12410,8 @@ _ic_pre_constraints = []''']
             parts.append("\n".join(ic_pretrain_lines))
 
         parts.append("model = dde.Model(data, net)")
+        if (getattr(config, "init_weights_path", "") or "").strip():
+            parts.append(_init_weights_code(config, "").rstrip("\n"))
         if (config.loss_weights_from_initial or 0) > 0:
             parts.append(_init_loss_weights_code(config, "", "model", "loss_weights", repr(config.learning_rate),
                                                  "inv_vars" if is_inverse else "None"))
