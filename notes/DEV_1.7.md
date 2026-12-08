@@ -200,3 +200,14 @@ staying in the list; methods page: c0 as a Fourier series. CHANGELOG 1.7 line.
 - **6 -- time-marching chain.** Several windows, filtered hand-over with mass correction,
   start-from-weights between windows (item 2 is the first piece). Larger design; needs
   its own discussion.
+
+## Testing of items 0–3 on the GPU machine (queued 2026-12-08)
+
+Runner job `fecr_vZN4c3_pinnstudio17_check` (after the Fe–Cr partial-domain runs), commit 5af65a7, own
+venv in the job folder (owner's installs untouched): fast suite, the new tests with their slow parts
+(golden check, start-from-weights restart, exact-IC-from-file run, `test_ic_file_choice.py`), and
+`benchmarks/dev17_check.py` on the GPU with full Tuned settings:
+H1 1D Cahn–Hilliard k = 1 vs "1,2,4,8"; H2 2D Cahn–Hilliard (Wight & Zhao) k = 1 vs "1,2,4"; F2 exact IC
+from a 64 × 64 grid file of its own IC formula (vs H2 base); W1 H1's model continued 2000 Adam steps
+(first test loss must equal H1's last). CPU smoke of the same script here: all six run; W1 starts at
+H1's last test loss exactly (0.03741). Results go here when the job is done.
