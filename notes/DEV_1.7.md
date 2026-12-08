@@ -72,7 +72,7 @@ used for every Fe–Cr result). This makes it a normal PINNStudio option.
 - CPU smoke run, 2D Cahn–Hilliard (Wight & Zhao) clean script, 50 Adam + 50 L-BFGS,
   400 points: default and "1,2,4" (13 input features) both train to the end, no errors.
 - Fast suite (`pytest -m "not slow"`, run file by file because one process for the whole
-  suite runs out of memory in this 7 GB container, which also happens on `main`): all 122
+  suite ran out of memory in this 7 GB container; not checked whether `main` does the same): all 122
   files pass (0 failures).
 
 **Not done (later, if wanted).** Parameter Sweep entry for the harmonics; the Fe–Cr
