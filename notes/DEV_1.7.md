@@ -185,3 +185,18 @@ for outputs other than output 1 (1.6 reads the file into output 1 only).
 "Load IC from file" for output 1 in a periodic 1D/2D box (regular grid, x[,y],t,c rows at
 t_min), the "Exact: modes" box (all / K), when to smooth (noisy data), the IC loss row
 staying in the list; methods page: c0 as a Fourier series. CHANGELOG 1.7 line.
+
+## Next items (not started; to be discussed one at a time)
+
+- **4 -- data weight from the noise level.** Estimate the noise of gridded observations
+  (Immerkær Laplacian, median absolute value) and set the data weight
+  w = w0 / (1 + (σ̂/σ0)²). Open question before coding: σ0 is problem-specific (Fe–Cr
+  used the rms change between the two snapshots, 6.5 at.%); the option needs a clear,
+  user-set σ0 and gridded data. Waits for the Fe–Cr measurement-like runs.
+- **5 -- measurement blur in the data terms.** Compare data with the Gaussian-smoothed
+  prediction (5 × 5 Gauss–Hermite). Written locally (`pinnstudio_ext.py obs_blur_sigma`)
+  and queued in the Fe–Cr measurement-like runs; brought here only once those show it
+  works.
+- **6 -- time-marching chain.** Several windows, filtered hand-over with mass correction,
+  start-from-weights between windows (item 2 is the first piece). Larger design; needs
+  its own discussion.
