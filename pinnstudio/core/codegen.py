@@ -4623,6 +4623,8 @@ def _net_transforms_code(cfg, fn_name="_apply_net_transforms"):
     if _output_formula_on(cfg):
         raw = (_cfg_get(cfg, "output_transform_formula", "") or "").split("|")
         exprs = [_simplify_pde_expr(raw[i]) if i < len(raw) and raw[i].strip() else names[i] for i in range(n_out)]
+        if any(f"{_IC_FILE_FN}(" in e for e in exprs):
+            L.append(_IC_FILE_CODE)
         L += ["    def _output_transform(X, N):"] + _coord_lines(exprs, "X")
         L += [f"        {nm} = N[:, {i}:{i + 1}]" for i, nm in enumerate(names)]
         if n_out == 1:
@@ -4922,6 +4924,78 @@ def _num_lit(v):
 
 
 
+
+_IC_FILE_FN = "_ps_ic_file"
+
+# 1.7: exact IC from a file -- the function the output formula calls. Written
+# into _apply_net_transforms only when the formula uses it, so every script
+# that attaches the transforms (live, exported, Restore & Visualize) has it.
+_IC_FILE_CODE = """    _ps_ic_cache = {}
+    def _ps_ic_file_coeffs(path, t0, box, modes):
+        # the IC file's rows at t0 on a regular grid of the periodic box -> Fourier coefficients
+        rows = []
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                parts = line.replace(",", " ").replace(";", " ").split()
+                if not parts or parts[0][0] in "#%":
+                    continue
+                try:
+                    rows.append([float(v) for v in parts])
+                except ValueError:
+                    continue
+        dim = len(box) // 2
+        rows = [r for r in rows if len(r) >= dim + 2 and abs(r[dim] - t0) < 1e-8]
+        if not rows:
+            raise SystemExit(f"Exact IC from file: {path} has no rows at t = {t0}.")
+        a = np.array(rows, dtype=float)
+        axes = []
+        for d in range(dim):
+            lo, hi = box[2 * d], box[2 * d + 1]
+            u = np.unique(np.round(a[:, d], 9))
+            L = hi - lo
+            if len(u) > 2 and abs((u[-1] - u[0]) - L) < 1e-6 * max(1.0, abs(L)):
+                u = u[:-1]                                   # the closing point repeats the first (periodic)
+            h = np.diff(u)
+            if len(u) < 2 or not np.allclose(h, h[0], rtol=1e-6, atol=1e-9) or abs(u[0] - lo) > 1e-6 * max(1.0, abs(L)) \\
+                    or abs(len(u) * h[0] - L) > 1e-6 * max(1.0, abs(L)):
+                raise SystemExit(f"Exact IC from file: the points of {path} must form a regular grid covering the "
+                                 f"periodic box on axis {'xy'[d]} ({lo} to {hi}).")
+            axes.append((u, h[0], L))
+        idx = [np.clip(np.rint((np.round(a[:, d], 9) - axes[d][0][0]) / axes[d][1]).astype(int), 0, None)
+               for d in range(dim)]
+        keep = np.ones(len(a), bool)
+        for d in range(dim):
+            keep &= idx[d] < len(axes[d][0])
+        shape = tuple(len(axes[d][0]) for d in reversed(range(dim)))   # (ny, nx) in 2D
+        C = np.full(shape, np.nan)
+        C[tuple(i[keep] for i in reversed(idx))] = a[keep, dim + 1]
+        if np.isnan(C).any():
+            raise SystemExit(f"Exact IC from file: {path} does not give a value at every grid point at t = {t0}.")
+        A = np.fft.fftn(C) / C.size
+        ks = [np.fft.fftfreq(n, d=1.0 / n) for n in shape]
+        if modes and modes > 0:
+            mask = np.ones(shape, bool)
+            for d, k in enumerate(ks):
+                sh = [1] * len(shape); sh[d] = -1
+                mask &= (np.abs(k) <= modes).reshape(sh)
+            A = np.where(mask, A, 0)
+        return A, [2 * np.pi * k / axes[dim - 1 - d][2] for d, k in enumerate(ks)]
+    def _ps_ic_file(x, y, path, t0, box, modes):
+        key = (path, t0, box, modes, str(x.device), x.dtype)
+        if key not in _ps_ic_cache:
+            A, ks = _ps_ic_file_coeffs(path, t0, box, modes)
+            cdt = torch.complex64 if x.dtype == torch.float32 else torch.complex128
+            _ps_ic_cache[key] = (torch.tensor(A, dtype=cdt, device=x.device),
+                                 [torch.tensor(k, dtype=x.dtype, device=x.device) for k in ks])
+        A, ks = _ps_ic_cache[key]
+        kx = ks[-1]
+        ex = torch.polar(torch.ones_like(x * kx), (x - box[0]) * kx)
+        if y is None:
+            return torch.real((ex * A).sum(dim=1, keepdim=True))
+        ky = ks[0]
+        ey = torch.polar(torch.ones_like(y * ky), (y - box[2]) * ky)
+        return torch.real(((ey @ A) * ex).sum(dim=1, keepdim=True))"""
+
 def _init_weights_code(config, indent, net_var="net"):
     """1.7: load config.init_weights_path into the network before training
     ("" -> no code at all, so scripts without it are unchanged). A DeepXDE /
@@ -4987,7 +5061,15 @@ def _exact_constraints(config):
                 base = f"{_num_lit(a)}*{base}"
             if b != 0.0:
                 base = f"({base} + {_num_lit(b)})"
-            if hard[i]:
+            if hard[i] and i == 0 and bool(getattr(config, "forward_ic_from_file", False)):
+                # 1.7: the IC file as a Fourier interpolant (_IC_FILE_FN, defined by _net_transforms_code)
+                box = (float(config.x_min), float(config.x_max)) + (
+                    (float(config.y_min), float(config.y_max)) if config.problem_dim == "2D" else ())
+                yarg = "y" if config.problem_dim == "2D" else "None"
+                call = (f"{_IC_FILE_FN}(x, {yarg}, {str(config.forward_ic_file or '')!r}, {float(config.t_min)!r}, "
+                        f"{box!r}, {int(getattr(config, 'ic_file_fourier_modes', 0) or 0)})")
+                outs.append(f"({call}) + {tau}*{base}")
+            elif hard[i]:
                 ic = ics[i].strip() if i < len(ics) else "0"
                 outs.append(f"({ic}) + {tau}*{base}")
             else:

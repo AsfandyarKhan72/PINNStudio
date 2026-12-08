@@ -7095,6 +7095,11 @@ class MainWindow(QMainWindow):
         self._shown_example = text
         if hasattr(self, "init_weights_path"):
             self.init_weights_path.setText("")   # a saved network never carries over to another example
+        try:
+            if getattr(self, "ic_file_modes_spin", None) is not None:
+                self.ic_file_modes_spin.setValue(0)
+        except RuntimeError:
+            pass
         self._inv_stash = {}           # a newly picked example starts from its own Inverse setup
         self._inv_rows_template = None
         if text in _dx_examples.BY_NAME or text in _ps_examples.BY_NAME:
@@ -8392,7 +8397,8 @@ class MainWindow(QMainWindow):
                 f"Build the initial condition into the network instead of fitting it:\n"
                 f"{name} = IC(x) + τ·N, τ = (t − t_min)/(t_max − t_min), so {name} equals the IC exactly\n"
                 f"at t_min whatever the network learns, and the IC needs no loss term (its row is\n"
-                f"switched off). Needs the IC as a formula; not with time-adaptive training.\n"
+                f"switched off). Needs the IC as a formula -- or, for output 1, an IC file on a regular grid\n"
+                f"of a periodic 1D/2D box (turned into a Fourier series); not with time-adaptive training.\n"
                 f"With RBA and exact periodicity this gave the lowest errors on the phase-field\n"
                 f"examples (Allen-Cahn, Cahn-Hilliard) -- see benchmarks/training_methods.md.")
             ic_hard.toggled.connect(lambda on, a=ic_act: (a.setChecked(not on), a.setEnabled(not on)))
@@ -8445,6 +8451,20 @@ class MainWindow(QMainWindow):
                 return _browse
             ic_file_browse.clicked.connect(_make_browse(ic_file_path))
             ic_file_layout.addWidget(ic_file_browse)
+            # 1.7: Fourier modes for an exact IC from this file (0 = all)
+            _icm_lbl = QLabel("Exact: modes")
+            self.ic_file_modes_spin = QSpinBox()
+            self.ic_file_modes_spin.setRange(0, 100000)
+            self.ic_file_modes_spin.setValue(0)
+            self.ic_file_modes_spin.setSpecialValueText("all")
+            self.ic_file_modes_spin.setFixedHeight(26); self.ic_file_modes_spin.setFixedWidth(70)
+            _icm_tip = ("With 'Exact' ticked, the file's values at t_min (a regular grid over a periodic box, 1D or 2D)\n"
+                        "become a smooth Fourier series c0(x, y) and the output is c0 + τ·N, exact at t_min.\n"
+                        "Modes: 'all' keeps every mode of the grid (c0 passes through the data); K keeps |n| ≤ K\n"
+                        "per axis -- a smoothed IC, e.g. for noisy data. Not used without 'Exact'.")
+            _icm_lbl.setToolTip(_icm_tip); self.ic_file_modes_spin.setToolTip(_icm_tip)
+            ic_file_layout.addWidget(_icm_lbl)
+            ic_file_layout.addWidget(self.ic_file_modes_spin)
             ic_file_widget.setVisible(False)
             self.bc_main_layout.addWidget(ic_file_widget)
             self.ic_file_paths.append(ic_file_path)
@@ -8465,16 +8485,28 @@ class MainWindow(QMainWindow):
                 lambda state, w=ic_file_widget, inp=ic_inp, act=ic_act, hard=ic_hard, an=ic_anch_cb:
                 (w.setVisible(state == 2), an.setVisible(state == 2), inp.setVisible(state != 2),
                  hard.setChecked(False) if state == 2 else None,
-                 hard.setEnabled(state != 2),
+                 hard.setEnabled(True),         # 1.7: exact also works from a periodic grid file
                  act.setChecked(state != 2), act.setEnabled(state != 2),
                  self._update_ic_pretrain_visibility())
             )
+            # 1.7: 'Exact' can be ticked with the file on; the formula's "IC for" box stays off then
+            ic_hard.toggled.connect(
+                lambda _on, cb=ic_file_cb, act=ic_act:
+                (act.setChecked(False), act.setEnabled(False)) if cb.isChecked() else None)
 
             # Restore layout and add container
             self.bc_main_layout = _main_layout_save
             self.bc_main_layout.addWidget(_bc_container)
 
         self._update_bc_mode_visibility()
+
+    def _ic_file_modes_value(self):
+        """The IC file row's 'Exact: modes' (0 = all), 0 when the row is not there."""
+        try:
+            sp = getattr(self, "ic_file_modes_spin", None)
+            return int(sp.value()) if sp is not None else 0
+        except RuntimeError:          # the row was rebuilt
+            return 0
 
     def _ic_file_anchors_checked(self):
         """The 'Also check the equation at the file's points' box, when the IC
@@ -9866,6 +9898,7 @@ class MainWindow(QMainWindow):
                 for i in range(n_out)
             ),
             ic_file_anchors=self._ic_file_anchors_checked(),
+            ic_file_fourier_modes=self._ic_file_modes_value(),
             forward_ic_file=next(
                 (self.ic_file_paths[i].text().strip()
                  for i in range(n_out)
@@ -10706,6 +10739,13 @@ class MainWindow(QMainWindow):
                     self.ic_from_file[i].setChecked(i == 0)
                     if i == 0 and i < len(self.ic_file_paths) and self.ic_file_paths[i] is not None:
                         self.ic_file_paths[i].setText(config.forward_ic_file)
+            if ic_hard and ic_hard[0] and self.ic_hard:
+                self.ic_hard[0].setChecked(True)          # 1.7: exact IC from the file
+        try:
+            if getattr(self, "ic_file_modes_spin", None) is not None:
+                self.ic_file_modes_spin.setValue(int(getattr(config, "ic_file_fourier_modes", 0) or 0))
+        except RuntimeError:          # the row was rebuilt
+            pass
         try:
             if getattr(self, "ic_file_anchor_cb", None) is not None:
                 self.ic_file_anchor_cb.setChecked(bool(getattr(config, "ic_file_anchors", False)))

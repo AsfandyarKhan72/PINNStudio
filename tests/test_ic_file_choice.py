@@ -1,7 +1,9 @@
 """The initial condition comes from a formula or from a file, never both:
 with "Load IC from file" ticked, the formula's "IC for" box is off and
 can't be ticked again (the file always won, so a ticked formula did
-nothing). The file only sets the first output's IC, so the option is shown
+nothing). Ticking the file clears 'Exact'; since 1.7 'Exact' can be ticked
+again with the file (an exact IC from a periodic grid file), and the
+formula's box stays off either way. The file only sets the first output's IC, so the option is shown
 for the first output only (it used to show under every output and load
 into the first one anyway)."""
 import os
@@ -26,7 +28,11 @@ def test_ic_formula_or_file():
     hard.setChecked(True)
     cb.setChecked(True)
     assert not act.isChecked() and not act.isEnabled()
-    assert not hard.isChecked() and not hard.isEnabled()
+    assert not hard.isChecked() and hard.isEnabled()          # 1.7: Exact available with the file
+    hard.setChecked(True)
+    assert not act.isChecked() and not act.isEnabled()
+    hard.setChecked(False)
+    assert not act.isChecked() and not act.isEnabled()
     w.ic_file_paths[0].setText("/some/ic.txt")
     c = w._build_config()
     assert c.forward_ic_from_file and c.forward_ic_file == "/some/ic.txt"

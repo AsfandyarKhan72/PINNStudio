@@ -35,6 +35,7 @@ def _normalize(text):
 NEW_FIELDS = {
     "periodic_input_harmonics": "",      # 1.7, item 1
     "init_weights_path": "",             # 1.7, item 2
+    "ic_file_fourier_modes": 0,          # 1.7, item 3
 }
 
 

@@ -272,6 +272,13 @@ class PINNConfig:
     inverse_ic_file: str = ""
     forward_ic_from_file: bool = False
     forward_ic_file: str = ""
+    # Exact initial condition from the IC file (added in 1.7): with output 1's
+    # IC from a file and 'Exact' ticked, the file's values at t_min (a regular
+    # grid over a periodic box, 1D or 2D) become a smooth Fourier interpolant
+    # c0(x[, y]) and output 1 = c0 + tau * network, exact at t_min. Modes:
+    # 0 (the default) keeps every Fourier mode of the grid (c0 passes through
+    # the data); K > 0 keeps |n| <= K per axis (a smoothed IC for noisy data).
+    ic_file_fourier_modes: int = 0
     # Also check the equation at the IC file's points (anchors). Off by
     # default: the file's points only enter the IC loss.
     ic_file_anchors: bool = False
@@ -1036,10 +1043,24 @@ class PINNConfig:
                 errors.append("Exact initial condition can't be combined with time-adaptive training yet "
                               "(each time step starts from the previous step's solution, not the formula) -- "
                               "untick 'Exact' on the Initial Conditions page, or switch time-adaptive training off.")
-            if getattr(self, "forward_ic_from_file", False):
-                errors.append("Exact initial condition: needs the initial condition as a formula, not from a file.")
+            _file0 = bool(getattr(self, "forward_ic_from_file", False))
+            if _file0 and _hard and _hard[0]:
+                _per_ax = _periodic_axes(self)
+                _need = ["x"] + (["y"] if self.problem_dim == "2D" else [])
+                if self.problem_dim not in ("1D", "2D"):
+                    errors.append("Exact initial condition from a file: 1D and 2D problems only -- untick 'Exact', "
+                                  "or give the IC as a formula.")
+                elif any(a not in _per_ax for a in _need):
+                    errors.append("Exact initial condition from a file needs every spatial axis periodic (the file "
+                                  "is turned into a Fourier series) -- add periodic BC rows, or untick 'Exact'.")
+                if not (getattr(self, "forward_ic_file", "") or "").strip():
+                    errors.append("Exact initial condition from a file: no IC file is given.")
+            if int(getattr(self, "ic_file_fourier_modes", 0) or 0) < 0:
+                errors.append("Exact initial condition from a file: the number of Fourier modes must be 0 (all) or more.")
             for _i, _h in enumerate(_hard):
                 _e = _ics[_i].strip() if _i < len(_ics) else ""
+                if _i == 0 and _file0:
+                    continue                       # output 1's IC comes from the file
                 if _h and (not _e or "x[" in _e or "np." in _e):
                     errors.append(f"Exact initial condition (output {_i + 1}): write the initial condition as a "
                                   f"formula in x, y, z (e.g. sin(pi*x)), not {_e or 'empty'!r}.")

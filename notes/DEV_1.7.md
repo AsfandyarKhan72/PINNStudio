@@ -124,3 +124,64 @@ per-value networks are left alone (validation refuses Time-Adaptive).
 **Website / docs on merge.** User guide → Training page: "Start from weights" (what file,
 when to use it, must match the network, not with Time-Adaptive / IC pre-training, inverse
 parameters not loaded); a short "continue a run" how-to. CHANGELOG 1.7 line.
+
+## Item 3 -- exact initial condition from an IC file (`ic_file_fourier_modes`)
+
+**Why.** 1.6's exact IC (output = IC + τ·network) takes the IC only as a formula, and
+refused an IC file. Real and simulated initial states are usually data on a grid (the
+Fe–Cr time windows start from a computed field). For a periodic box the gridded data can
+be turned into a smooth, exactly differentiable Fourier series, so the IC holds exactly
+and the PDE derivatives exist. The Fe–Cr study did this locally (`fecr_ic.py`).
+
+**What changed.**
+- `core/config.py`: field `ic_file_fourier_modes: int = 0` (0 = every mode, the series
+  passes through the data; K > 0 keeps |n| ≤ K per axis, a smoothed IC). `validate()`:
+  the old "needs a formula, not a file" message is replaced, for output 1 with its IC
+  from the file and 'Exact' ticked, by: 1D/2D only; every spatial axis periodic; a file
+  given; modes ≥ 0. Other outputs with 'Exact' still need formulas. A file without
+  'Exact' is the 1.6 IC loss, unchanged.
+- `core/codegen.py`:
+  - `_exact_constraints`: output 1's exact IC becomes
+    `_ps_ic_file(x, y|None, <file>, <t_min>, <box>, <modes>)`, everything as literals in
+    the output formula, so model_config.json and Restore & Visualize carry it.
+  - `_IC_FILE_CODE`, written into `_apply_net_transforms` only when the output formula
+    calls `_ps_ic_file` (so every script that attaches the transforms -- live, exported,
+    Restore & Visualize -- defines it, and no other script changes). It reads the file's
+    rows at t_min, checks a regular grid that covers the periodic box (with or without
+    the closing row/column), FFTs it, keeps the modes, caches torch coefficients per
+    device/dtype and evaluates the real series (autograd works). Clear SystemExit
+    messages for no rows at t_min, an irregular or partial grid, a missing grid value.
+  - The file's IC loss row stays in the loss list (it is ~0 with the exact IC; with
+    modes > 0 it is a constant with no gradient) so the loss-weight order is unchanged.
+- `ui/main_window.py`: with "Load IC from file" ticked, 'Exact' stays available (ticking
+  the file still clears it, as in 1.6); an "Exact: modes" box (0 shown as "all") in the
+  IC file row with a tooltip; read/applied with the config (the file tick is applied
+  before 'Exact' so opening a project keeps both); reset to "all" when another example
+  is loaded; 'Exact' tooltip mentions the file option. With the file on, the formula's
+  "IC for" box stays off whether 'Exact' is ticked or not.
+- **Visible GUI change:** 1.6 greyed 'Exact' out while the file was ticked; now it stays
+  available (still cleared when the file is ticked). The existing test
+  `tests/test_ic_file_choice.py` asserted the old greying and was updated on purpose,
+  with checks that the formula box stays off.
+
+**Tests.** `tests/test_exact_ic_file.py` (9 tests, ~50 s with the slow one): the series
+reproduces a 2D field on a [-1, 1] × [0, 1] box (with and without closing points) to
+1e-10 and its x-derivative to 1e-8; modes = 1 removes the |n| = 2 term; 1D in float32;
+bad files (no rows at t_min, irregular grid, grid covering half the box) stop with the
+message; default/old projects; validation (periodic 2D Cahn–Hilliard accepted, 1D Heat
+with Dirichlet ends refused, a file without 'Exact' unchanged); scripts: no
+`_ps_ic_file` without the option, with it only output 1's formula calls it, both scripts
+compile, a 'z' in the file path does not become a coordinate; GUI: file tick clears
+'Exact' but leaves it available, Exact + file + modes 16 survive save/open, a 1.6 file
+without the key opens with "all", another example resets it; slow: a short CPU run of
+2D Cahn–Hilliard (Wight & Zhao) with its IC sampled to a 32 × 32 file trains to the end.
+Golden check: 0 differences. Fast suite, file by file: all files pass (after the
+intended update of `test_ic_file_choice.py`).
+
+**Not done.** 3D; non-periodic boxes (would need another smooth interpolant); the IC file
+for outputs other than output 1 (1.6 reads the file into output 1 only).
+
+**Website / docs on merge.** User guide → Initial Conditions: "Exact" now also works with
+"Load IC from file" for output 1 in a periodic 1D/2D box (regular grid, x[,y],t,c rows at
+t_min), the "Exact: modes" box (all / K), when to smooth (noisy data), the IC loss row
+staying in the list; methods page: c0 as a Fourier series. CHANGELOG 1.7 line.
