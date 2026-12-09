@@ -211,3 +211,32 @@ H1 1D Cahn–Hilliard k = 1 vs "1,2,4,8"; H2 2D Cahn–Hilliard (Wight & Zhao) k
 from a 64 × 64 grid file of its own IC formula (vs H2 base); W1 H1's model continued 2000 Adam steps
 (first test loss must equal H1's last). CPU smoke of the same script here: all six run; W1 starts at
 H1's last test loss exactly (0.03741). Results go here when the job is done.
+
+### Results (job finished 2026-12-09 01:27 MST, exit 0; Python 3.11.5, PyTorch 2.5.1+cu121, CUDA, DeepXDE 1.15.0, PySide6 6.11.3)
+
+- **Fast suite, one process:** 404 passed, 9 skipped, 0 failed (19 min).
+- **New tests incl. slow parts** (golden check, harmonics, start from weights, exact IC from file,
+  IC-file GUI): 36 passed. The golden record (made here with Python 3.13 / PySide6 6.12) matches on that
+  machine too.
+- **GPU, full Tuned settings** (relative L2 at the last reference time; test loss first / last):
+
+| run | L2 | time (s) | test loss |
+|---|---|---|---|
+| H1 1D CH, k = 1 | u 7.85e-4, μ 2.04e-3 | 1218 | 2.3e-1 / 1.8e-7 |
+| H1 1D CH, "1,2,4,8" | **u 2.50e-4, μ 1.50e-3** | 1163 | 5.1e-1 / 1.2e-7 |
+| H2 2D CH (W&Z), k = 1 | φ 1.43e-2, μ 2.38e-2 | 1579 | 8.6e1 / 3.3e-5 |
+| H2 2D CH (W&Z), "1,2,4" | **φ 1.20e-2, μ 1.28e-2** | 2339 | 6.0e2 / 3.5e-5 |
+| F2 2D CH, exact IC from 64² file | φ 3.08e-2, μ 1.90e-2 | 1871 | 1.2 / 2.4e-4 |
+| W1 H1's model + 2000 Adam (lr 1e-4) | u 2.97e-3, μ 2.08e-3 | 19 | **1.805e-7** / 1.4e-5 |
+
+- **Harmonics:** better on both examples (1D: u error 3.1× lower; 2D: φ 16 % and μ 46 % lower), 2D run 48 %
+  longer (wider first layer). Works as intended.
+- **Start from weights:** the continued run starts at exactly H1's final test loss (1.805e-7 both), so the
+  network is restored exactly. The later rise (Adam at lr 1e-4 after an L-BFGS minimum) is the usual effect
+  of switching back to Adam, not the option.
+- **Exact IC from file:** runs and trains, but φ error 3.1e-2 against 1.4e-2 with the formula's exact IC.
+  Not the interpolation itself: a 64² file represents this IC to rel. L2 8.3e-4 (max 7.5e-3); 128²: 9.3e-5;
+  256²: 4.5e-6 (CPU check here). Likely cause (not yet tested): the highest modes of a 64² grid give noisy
+  second derivatives of c0 at off-grid residual points (the PDE needs ∇²c), which the network then has to
+  compensate. Open: rerun F2 with a 128² file, and 64² with modes 24, before calling item 3 finished;
+  guidance in the docs: the grid should resolve the interfaces well (or use modes to smooth).
